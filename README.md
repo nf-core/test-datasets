@@ -82,6 +82,14 @@ The earth sciences folder contain subfolders for different data formats encounte
 
 ## Data Description
 
+### maketree
+
+Small static inputs for TreeMix module tests, documented in [data/maketree/README.md](data/maketree/README.md):
+
+- `test.treemix.gz`: allele counts for five populations across 2,000 SNP rows.
+- `starting.nwk`: a starting tree for the same five populations.
+- `second.treemix.gz`: a duplicate count file with a distinct name for input validation tests.
+
 ### genomics
 
 - sarscov2
