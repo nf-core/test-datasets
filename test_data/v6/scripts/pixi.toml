@@ -1,0 +1,14 @@
+[workspace]
+name = "mag-synthetic-dataset"
+channels = ["conda-forge", "bioconda"]
+platforms = ["linux-64"]
+
+[dependencies]
+insilicoseq = "==2.0.1"
+seqkit = "==2.14.0"
+samtools = "==1.25"
+cat = "==6.0.1"
+readfaker = "==0.4.0"
+gargammel = "==1.1.4"
+python = "*"
+biopython = ">=1.88,<2"

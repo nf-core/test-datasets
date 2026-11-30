@@ -12,28 +12,31 @@ The `test_minigut` test datasets are synthetic reads generated from a single gen
 
 ### Synthetic dataset (v6)
 
-`test_data/v6/` is a fully synthetic metagenome of five complete bacterial genomes from NCBI RefSeq, chosen for small size and distinct GC content, plus a 500 kb region of human chromosome 21 (`host_reference/genome.hg38.chr21_10000bp_region.fa`) at low coverage as host contamination.
+`test_data/v6/` is a fully synthetic metagenome of four bacteria, a eukaryote and a phage from NCBI RefSeq, chosen for small size and distinct GC content, plus a 500 kb region of human chromosome 21 (`host_reference/genome.hg38.chr21_10000bp_region.fa`) at low coverage as host contamination.
+The eukaryote is a microsporidian fungus, the smallest eukaryotic genome in RefSeq at chromosome level, for tools such as Tiara and MetaEuk.
+The phage is lambda, which the [geNomad](#genomad) test database was built to detect.
 
-| Genome       | Accession       | Organism                                        | Size (Mb) | GC (%) |
-| ------------ | --------------- | ----------------------------------------------- | --------- | ------ |
-| `aquifex`    | GCF_000008625.1 | Aquifex aeolicus VF5                            | 1.59      | 43.5   |
-| `chlamydia`  | GCF_000008725.1 | Chlamydia trachomatis D/UW-3/CX                 | 1.04      | 41.5   |
-| `tropheryma` | GCF_000007485.1 | Tropheryma whipplei str. Twist                  | 0.93      | 46.5   |
-| `treponema`  | GCF_000008605.1 | Treponema pallidum subsp. pallidum str. Nichols | 1.14      | 53.0   |
-| `rickettsia` | GCF_000195735.1 | Rickettsia prowazekii str. Madrid E             | 1.11      | 29.0   |
+| Genome            | Accession       | Organism                                        | Size (Mb) | GC (%) |
+| ----------------- | --------------- | ----------------------------------------------- | --------- | ------ |
+| `encephalitozoon` | GCF_000146465.1 | Encephalitozoon intestinalis ATCC 50506         | 2.22      | 41.5   |
+| `chlamydia`       | GCF_000008725.1 | Chlamydia trachomatis D/UW-3/CX                 | 1.04      | 41.5   |
+| `tropheryma`      | GCF_000007485.1 | Tropheryma whipplei str. Twist                  | 0.93      | 46.5   |
+| `treponema`       | GCF_000008605.1 | Treponema pallidum subsp. pallidum str. Nichols | 1.14      | 53.0   |
+| `rickettsia`      | GCF_000195735.1 | Rickettsia prowazekii str. Madrid E             | 1.11      | 29.0   |
+| `lambda`          | GCF_000840245.1 | Escherichia phage Lambda                        | 0.05      | 49.9   |
 
 There are two samples with different abundance profiles, so binners that use differential coverage have a signal to work with.
 Illumina reads (2x126 bp) are simulated with [InSilicoSeq](https://github.com/HadrienG/InSilicoSeq) 2.0.1 (HiSeq error model) and Nanopore reads with [readfaker](https://github.com/dialvarezs/readfaker) 0.4.0, using read lengths and qualities of R10.4.1 reads basecalled with dorado 2.1.2 (`sup@v5.2.0`).
+In the single-end reads, `rickettsia` is ancient DNA: short fragments (median 55 bp) with deamination damage, simulated with [gargammel](https://github.com/grenaud/gargammel) 1.1.4, so tools such as pydamage have damaged and undamaged contigs to tell apart.
 Coverage is kept low (fragmented assemblies) to keep the tests fast.
-The scripts and inputs that generate it are in [dialvarezs/mag-v6-dataset](https://github.com/dialvarezs/mag-v6-dataset).
 
-| File                               | Description                                                 |
-| ---------------------------------- | ----------------------------------------------------------- |
-| `sample{1,2}_R{1,2}.fastq.gz`      | Illumina paired-end reads                                   |
-| `sample{1,2}_se.fastq.gz`          | Illumina single-end reads, at twice the paired-end coverage |
-| `sample1_run{1,2}_R{1,2}.fastq.gz` | The two halves of sample1, as two sequencing runs           |
-| `sample{1,2}_ont.fastq.gz`         | Oxford Nanopore reads                                       |
-| `record_to_genome.tsv`             | Ground truth: reference record to genome                    |
+| File                               | Description                                                                                  |
+| ---------------------------------- | -------------------------------------------------------------------------------------------- |
+| `sample{1,2}_R{1,2}.fastq.gz`      | Illumina paired-end reads                                                                    |
+| `sample{1,2}_se.fastq.gz`          | Illumina single-end reads, at twice the paired-end coverage, with ancient `rickettsia` reads |
+| `sample1_run{1,2}_R{1,2}.fastq.gz` | The two halves of sample1, as two sequencing runs                                            |
+| `sample{1,2}_ont.fastq.gz`         | Oxford Nanopore reads                                                                        |
+| `record_to_genome.tsv`             | Ground truth: reference record to genome                                                     |
 
 Read names carry their origin: Illumina reads are named `<genome>_<record>_<n>_<m>/<mate>` by InSilicoSeq, and Nanopore reads have an `XO:Z:<genome>_<record>:<start>-<end>:<strand>` comment written by readfaker.
 
@@ -42,6 +45,27 @@ The samplesheets are in `samplesheets/v6/`.
 `databases/cat/synthetic_cat.tar.gz` is the matching CAT_pack database (see [CAT_pack](#cat_pack)).
 
 The read error correction step of SPAdes (BayesHammer, 4.1.0 and 4.3.0) stalls for hours on some inputs of this data, so tests should run SPAdes with `--spades_options '--only-assembler'`.
+GTDB-Tk places the bins of the eukaryote in the archaeal tree, and pplacer fails with the GTDB-Tk mock-up database in that case, so tests that run GTDB-Tk should also run `--bin_domain_classification`.
+
+#### How it was generated
+
+`test_data/v6/scripts/` has the scripts and inputs, a copy of [dialvarezs/mag-v6-dataset](https://github.com/dialvarezs/mag-v6-dataset), with the tool versions pinned in `pixi.toml`.
+readfaker learns read lengths and qualities from `input/ont_model_sup_v5.2.0.fastq.gz` in that repository (55 MB, not copied here): R10.4.1 reads from ONT Open Data basecalled with dorado 2.1.2 and the `dna_r10.4.1_e8.2_400bps_sup@v5.2.0` model.
+With the same tool versions the reads are identical, byte for byte.
+
+```bash
+cd test_data/v6/scripts
+curl -LO https://github.com/dialvarezs/mag-v6-dataset/raw/main/input/ont_model_sup_v5.2.0.fastq.gz
+pixi run python generate.py --genomes genomes.tsv --coverage coverage.tsv --ont-model ont_model_sup_v5.2.0.fastq.gz --outdir results
+pixi run python build_cat_db.py --genomes genomes.tsv --workdir work/catdb --out results/synthetic_cat.tar.gz
+```
+
+The assemblies in `assemblies/v6/` come from a run of the `test` profile of nf-core/mag on these reads (with `--bin_domain_classification`), keeping contigs of at least 1000 bp:
+
+```bash
+seqkit seq -m 1000 MEGAHIT-sample1.contigs.fa.gz | gzip -9n > assemblies/v6/MEGAHIT-sample1.contigs.fa.gz
+seqkit seq -m 1000 SPAdes-sample2.contigs.fa.gz | gzip -9n > assemblies/v6/SPAdes-sample2.contigs.fa.gz
+```
 
 ## Full-size test data
 
@@ -92,9 +116,9 @@ We have also generated tiny versions of databases for tools that normally requir
 ### CAT_pack
 
 `synthetic_cat.tar.gz` is the database for the synthetic v6 dataset.
-It is a CAT_pack 6.0.1 database with the proteins of the five genomes plus those of _Nanoarchaeum equitans_ (GCF_000008085.1) and phage phiX174 (GCF_000819615.1), with the NCBI taxonomy cut down to their lineages.
+It is a CAT_pack 6.0.1 database with the proteins of the six genomes plus those of _Nanoarchaeum equitans_ (GCF_000008085.1) and phage phiX174 (GCF_000819615.1), with the NCBI taxonomy cut down to their lineages.
 The archaeon and the phage are not in the reads: they give root and "cellular organisms" several children, as in a real database, and without them CAT_pack 6.0.1 crashes when it adds suggestive asterisks to a lineage.
-It is built by `scripts/build_cat_db.py` in [dialvarezs/mag-v6-dataset](https://github.com/dialvarezs/mag-v6-dataset).
+It is built by `test_data/v6/scripts/build_cat_db.py` (see [How it was generated](#how-it-was-generated)).
 
 `minigut_cat.tar.gz` is the previous database, made for the `test_minigut` data with the proteins of _B. fragilis_ only.
 For it we did the following, and using CAT_pack (v6.0):
