@@ -37,6 +37,7 @@ Coverage is kept low (fragmented assemblies) to keep the tests fast.
 | `sample1_run{1,2}_R{1,2}.fastq.gz` | The two halves of sample1, as two sequencing runs                                            |
 | `sample{1,2}_ont.fastq.gz`         | Oxford Nanopore reads                                                                        |
 | `record_to_genome.tsv`             | Ground truth: reference record to genome                                                     |
+| `refs/<genome>.fa.gz`              | Reference genomes the reads were simulated from, with record names as in the reads           |
 
 Read names carry their origin: Illumina reads are named `<genome>_<record>_<n>_<m>/<mate>` by InSilicoSeq, and Nanopore reads have an `XO:Z:<genome>_<record>:<start>-<end>:<strand>` comment written by readfaker.
 
@@ -52,6 +53,7 @@ GTDB-Tk places the bins of the eukaryote in the archaeal tree, and pplacer fails
 `test_data/v6/scripts/` has the scripts and inputs, a copy of [dialvarezs/mag-v6-dataset](https://github.com/dialvarezs/mag-v6-dataset), with the tool versions pinned in `pixi.toml`.
 readfaker learns read lengths and qualities from `input/ont_model_sup_v5.2.0.fastq.gz` in that repository (55 MB, not copied here): R10.4.1 reads from ONT Open Data basecalled with dorado 2.1.2 and the `dna_r10.4.1_e8.2_400bps_sup@v5.2.0` model.
 With the same tool versions the reads are identical, byte for byte.
+`refs/` holds `results/refs/*.fa` compressed with `gzip -9n`.
 
 ```bash
 cd test_data/v6/scripts
