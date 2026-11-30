@@ -423,10 +423,7 @@ The earth sciences folder contain subfolders for different data formats encounte
       - vcfanno
         - 'vcfanno_grch38_module_test.tar.gz': exac.vcf.gz + exac.vcf.gz.tbi and they're reference ExAC vcf used to query
         - 'vcfanno.toml': configuration file for vcfanno to operate
-    - treemix
-  - `test.treemix.gz`: allele counts for five populations across 2,000 SNP rows, documented in [data/generic/treemix/README.md](data/generic/treemix/README.md).
-  - `second.treemix.gz`: a duplicate count file with a distinct name for input validation tests.
-- tsv
+    - tsv
       - functional_genomics.counts.tsv : functional genomics count table for CNV correction
       - library_functional_genomics.tsv : functional genomics library for CNV correction
     - genome_config.json: json config file for cellranger-atac or cellranger-arc
@@ -1257,6 +1254,9 @@ All datasets below are the example datasets bundled with the [MetaProViz](https:
 
 ### generic
 
+- treemix
+  - `test.treemix.gz`: allele counts for five populations across 2,000 SNP rows, documented in [data/generic/treemix/README.md](data/generic/treemix/README.md).
+  - `second.treemix.gz`: a duplicate count file with a distinct name for input validation tests.
 - config
   - agat_config.yaml: AGAT config file for v1.4.0 taken from <https://raw.githubusercontent.com/NBISweden/AGAT/v1.4.0/share/agat_config.yaml>
   - bppml.bpp: parameters file to run model M0/YN98 with bppml from bppsuite.
