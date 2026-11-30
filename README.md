@@ -82,14 +82,6 @@ The earth sciences folder contain subfolders for different data formats encounte
 
 ## Data Description
 
-### maketree
-
-Small static inputs for TreeMix module tests, documented in [data/maketree/README.md](data/maketree/README.md):
-
-- `test.treemix.gz`: allele counts for five populations across 2,000 SNP rows.
-- `starting.nwk`: a starting tree for the same five populations.
-- `second.treemix.gz`: a duplicate count file with a distinct name for input validation tests.
-
 ### genomics
 
 - sarscov2
@@ -431,7 +423,10 @@ Small static inputs for TreeMix module tests, documented in [data/maketree/READM
       - vcfanno
         - 'vcfanno_grch38_module_test.tar.gz': exac.vcf.gz + exac.vcf.gz.tbi and they're reference ExAC vcf used to query
         - 'vcfanno.toml': configuration file for vcfanno to operate
-    - tsv
+    - treemix
+  - `test.treemix.gz`: allele counts for five populations across 2,000 SNP rows, documented in [data/generic/treemix/README.md](data/generic/treemix/README.md).
+  - `second.treemix.gz`: a duplicate count file with a distinct name for input validation tests.
+- tsv
       - functional_genomics.counts.tsv : functional genomics count table for CNV correction
       - library_functional_genomics.tsv : functional genomics library for CNV correction
     - genome_config.json: json config file for cellranger-atac or cellranger-arc
@@ -1295,6 +1290,7 @@ All datasets below are the example datasets bundled with the [MetaProViz](https:
   - mammals_aa_msa_small.fasta: protein alignment of a very short protein (5 sequences, 10 aa)
   - mammals_codon_tree_small.nwk: phylogenetic tree for mammals_codon/aa_msa_small.fasta
 - newick
+  - treemix_starting.nwk: starting tree for the five population labels in the TreeMix allele-count fixtures.
   - gene_tree.nwk: phylogenetic gene tree of 6 generated species with duplication events.
   - species_tree.nwk: cladogram of 6 generated species.
 - notebooks
