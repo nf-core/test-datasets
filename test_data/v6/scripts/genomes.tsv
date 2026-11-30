@@ -1,0 +1,7 @@
+genome	accession	organism	domain
+encephalitozoon	GCF_000146465.1	Encephalitozoon intestinalis ATCC 50506	Eukaryota
+chlamydia	GCF_000008725.1	Chlamydia trachomatis D/UW-3/CX	Bacteria
+tropheryma	GCF_000007485.1	Tropheryma whipplei str. Twist	Bacteria
+treponema	GCF_000008605.1	Treponema pallidum subsp. pallidum str. Nichols	Bacteria
+rickettsia	GCF_000195735.1	Rickettsia prowazekii str. Madrid E	Bacteria
+lambda	GCF_000840245.1	Escherichia phage Lambda	Viruses
