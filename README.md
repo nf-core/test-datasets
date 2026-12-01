@@ -605,6 +605,9 @@ The earth sciences folder contain subfolders for different data formats encounte
       - test2\_{1,2}germline.fq.gz: Synthetic raw reads file used to generate disease test data for HaplotypeCaller
       - test*rnaseq*{1,2}.fastq.gz: reads from chr22 of sample GM12878 (SRA accession: SRX2900878) for transcriptome analysis.
       - test*airrseq*{umi_R1,R2}.fastq.gz: reads from MiSEQ sequencing of BCR data.
+      - C_primers.fasta: FASTA file containing C primer sequences.
+      - V_primer.fasta: FASTA file containing V primer sequences.
+      - test_airrseq_{R1,R2}_consensus-pass_pair-pass.fastq.gz: consensus sequences generated after consensus building and read pairing using BuildConsensus and PairSeq.
       - rCRS_simulated_test.fq.gz: Synthetic raw mitochondrial reads from the rCRS mitochondrial reference genome for use in testing HaploCart.
       - test_quality_mismatch.fastq: (test of FASTQ format compliance) 2nd read has len(sequence) != len(quality)
       - test_truncated_clean.fastq: (test of FASTQ format compliance) 3rd read is truncated right after the sequence (from [Bio Data Zoo](https://github.com/omgenomics/bio-data-zoo) test-dataset ([License](https://github.com/omgenomics/bio-data-zoo/blob/main/LICENSE)))
