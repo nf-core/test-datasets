@@ -1,0 +1,5 @@
+sample,condition,batch,genome_bam
+ERR188383,GBR,b 1,https://raw.githubusercontent.com/nf-core/test-datasets/rnasplice/chrX_subset/testdata/ERR188383.Aligned.out.bam
+ERR188428,GBR,b_1,https://raw.githubusercontent.com/nf-core/test-datasets/rnasplice/chrX_subset/testdata/ERR188428.Aligned.out.bam
+ERR188454,YRI,b 1,https://raw.githubusercontent.com/nf-core/test-datasets/rnasplice/chrX_subset/testdata/ERR188454.Aligned.out.bam
+ERR204916,YRI,b_1,https://raw.githubusercontent.com/nf-core/test-datasets/rnasplice/chrX_subset/testdata/ERR204916.Aligned.out.bam

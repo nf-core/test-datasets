@@ -1,0 +1,5 @@
+sample,condition,strandedness,single_end,genome_bam
+ERR188383,GBR,reverse,true,https://raw.githubusercontent.com/nf-core/test-datasets/rnasplice/chrX_subset/testdata/ERR188383.Aligned.out.bam
+ERR188428,GBR,reverse,true,https://raw.githubusercontent.com/nf-core/test-datasets/rnasplice/chrX_subset/testdata/ERR188428.Aligned.out.bam
+ERR188454,YRI,reverse,true,https://raw.githubusercontent.com/nf-core/test-datasets/rnasplice/chrX_subset/testdata/ERR188454.Aligned.out.bam
+ERR204916,YRI,reverse,true,https://raw.githubusercontent.com/nf-core/test-datasets/rnasplice/chrX_subset/testdata/ERR204916.Aligned.out.bam
