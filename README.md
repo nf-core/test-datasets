@@ -230,7 +230,7 @@ Inputs of the module that runs stageR on the results of DEXSeq. The contrast is 
 
 | File | Content |
 | --- | --- |
-| `DEXSeqResults.treatment-control.tsv` | 15 exon bin results of DEXSeq, with the gene, bin and p-value columns stageR reads |
+| `DEXSeqResults.treatment-control.tsv` | 15 feature results of DEXSeq, with the group and feature ids (genes and transcripts), p-value and adjusted p-value columns that stageR reads |
 | `perGeneQValue.treatment-control.tsv` | The gene-level q-values of the same genes |
 
 ## Full test dataset origin
