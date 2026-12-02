@@ -1,3 +1,7 @@
+# /// script
+# requires-python = "==3.12.14"
+# dependencies = ["anndata==0.12.19", "numpy==2.4.2", "pandas==2.3.3", "scipy==1.17.1", "h5py==3.16.0"]
+# ///
 """Generate and validate matched expression-source regression fixtures."""
 
 from __future__ import annotations

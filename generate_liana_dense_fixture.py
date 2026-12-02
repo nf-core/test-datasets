@@ -1,3 +1,7 @@
+# /// script
+# requires-python = "==3.12.14"
+# dependencies = ["liana==1.6.1", "scanpy==1.12.4", "anndata==0.12.19", "numpy==2.4.2", "pandas==2.3.3", "scipy==1.17.1", "h5py==3.16.0"]
+# ///
 """Generate a dense synthetic fixture with complete LIANA consensus coverage."""
 
 from __future__ import annotations

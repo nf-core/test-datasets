@@ -14,7 +14,13 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from .core import BuildContext, ContractError, StageResult, h5ad_compression_violations, write_h5ad
+from .core import (
+    BuildContext,
+    ContractError,
+    StageResult,
+    h5ad_compression_violations,
+    write_h5ad,
+)
 
 SCANPY_CONTAINER = (
     "community.wave.seqera.io/library/"
@@ -45,13 +51,11 @@ def build(context: BuildContext) -> StageResult:
         raise ContractError("Analysis refuses to overwrite PCA outputs: " + ", ".join(existing))
 
     observations = derive_pca_files(inputs, outputs, context.cache_dir / "analysis-work" / "pca")
-    fragment_observations = _write_fragments(
-        context,
-        inputs["combined_filtered_pca.h5ad"],
-        inputs["SRR28679759_filtered_pca.h5ad"],
-    )
-    produced = [path.relative_to(context.out_dir).as_posix() for path in outputs.values()]
-    produced.extend(fragment_observations.pop("produced"))
+    fragment_base = _write_fragment_base(context, inputs["combined_filtered_pca.h5ad"])
+    produced = [
+        path.relative_to(context.out_dir).as_posix()
+        for path in (*outputs.values(), fragment_base)
+    ]
     _assert_hard_limit(context, produced)
     return StageResult(
         stage="analysis",
@@ -65,13 +69,9 @@ def build(context: BuildContext) -> StageResult:
             "container_image_id": SCANPY_IMAGE_ID,
             "pca_components": 50,
             "random_seed": 0,
-            "synthetic_fragments": (
-                "alignment vectors and doublet annotations are explicit structural fixtures; "
-                "no scVI model or doublet detector was fabricated"
-            ),
         },
         dependency_fingerprint=context.dependency_fingerprint,
-        observations={"pca": observations, "fragments": fragment_observations},
+        observations={"pca": observations, "fragment_base": _h5ad_observation(fragment_base)},
     )
 
 
@@ -126,63 +126,22 @@ def derive_pca_files(
     return {name: _h5ad_observation(path) for name, path in outputs.items()}
 
 
-def _write_fragments(context: BuildContext, combined: Path, source59: Path) -> dict[str, Any]:
-    """Create only consumer-required indexed fragment fixtures.
+def _write_fragment_base(context: BuildContext, combined: Path) -> Path:
+    import anndata as ad
+    import numpy as np
+    import pandas as pd
 
-    These are intentionally small alignment contracts.  The embedding vectors
-    are deterministic test vectors derived from a real-count subset, not a
-    claimed biological scVI latent space.
-    """
-    output = context.out_dir / "intermediates"
-    fragments = output / "fragments"
-    doublets = output / "doublet_detection"
-    if fragments.exists() or doublets.exists():
-        raise ContractError("Analysis refuses existing fragment or doublet fixture directories")
-    work_root = context.cache_dir / "analysis-work" / "fragments"
-    work_root.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="derive-", dir=work_root) as temporary:
-        work = Path(temporary)
-        shutil.copy2(combined, work / "combined.h5ad")
-        shutil.copy2(source59, work / "source59.h5ad")
-        script = work / "fragments.py"
-        script.write_text(_FRAGMENT_SCRIPT, encoding="utf-8")
-        command = [
-            "apptainer", "exec", "--containall", "--home", f"{work}:/work",
-            "--bind", f"{work}:/work",
-            "--env", APPTAINER_PYTHON_PATH,
-            "--env", APPTAINER_WORK_ENV,
-            "--pwd", "/work", _apptainer_image(SCANPY_CONTAINER),
-            "python", "/work/fragments.py",
-        ]
-        try:
-            subprocess.run(command, check=True, text=True, capture_output=True)
-        except subprocess.CalledProcessError as error:
-            message = f"Analysis fragment derivation failed: {error.stderr.strip()}"
-            raise ContractError(message) from error
-        fragments.mkdir(parents=True)
-        doublets.mkdir(parents=True)
-        for path in (work / "fragments").iterdir():
-            destination = fragments / path.name
-            if path.suffix == ".h5ad":
-                import anndata as ad
-
-                write_h5ad(ad.read_h5ad(path), destination)
-            else:
-                shutil.copy2(path, destination)
-        for path in (work / "doublets").iterdir():
-            shutil.copy2(path, doublets / path.name)
-    produced = [
-        path.relative_to(context.out_dir).as_posix()
-        for directory in (fragments, doublets)
-        for path in directory.rglob("*")
-        if path.is_file()
-    ]
-    return {
-        "produced": sorted(produced),
-        "base_shape": [16, 32],
-        "partial_rows": 12,
-        "doublet_rows": _obs_count(source59),
-    }
+    destination = context.out_dir / "intermediates/fragments/merged_outer.h5ad"
+    if destination.exists():
+        raise ContractError(f"Analysis refuses to overwrite {destination}")
+    base = ad.read_h5ad(combined)[:16, :32].copy()
+    for frame in (base.obs, base.var):
+        frame.index = pd.Index(frame.index.to_numpy(dtype=object), dtype=object)
+        for column in frame.columns:
+            if isinstance(frame[column].dtype, pd.StringDtype):
+                frame[column] = frame[column].astype(object).where(frame[column].notna(), np.nan)
+    write_h5ad(base, destination)
+    return destination
 
 
 def _h5ad_observation(path: Path) -> dict[str, Any]:
@@ -206,16 +165,6 @@ def _h5ad_observation(path: Path) -> dict[str, Any]:
             "gzip": True,
             "layers": sorted(adata.layers.keys()),
         }
-    finally:
-        adata.file.close()
-
-
-def _obs_count(path: Path) -> int:
-    import anndata as ad
-
-    adata = ad.read_h5ad(path, backed="r")
-    try:
-        return int(adata.n_obs)
     finally:
         adata.file.close()
 
@@ -299,63 +248,4 @@ with threadpool_limits(limits=1):
                 adata.obs[canonical] = adata.obs[synthetic].copy()
         legacy_strings(adata)
         adata.write_h5ad(name, compression="gzip", compression_opts=4)
-'''
-
-
-_FRAGMENT_SCRIPT = r'''import pickle
-from pathlib import Path
-import anndata as ad
-import numpy as np
-import pandas as pd
-
-# The pipeline still has pandas readers predating StringDtype pickle support.
-# Keep these interchange tables on the stable object-string representation.
-pd.options.future.infer_string = False
-
-fragments = Path("fragments")
-doublets = Path("doublets")
-fragments.mkdir()
-doublets.mkdir()
-base = ad.read_h5ad("combined.h5ad")[:16, :32].copy()
-for frame in (base.obs, base.var):
-    frame.index = pd.Index(frame.index.to_numpy(dtype=object), dtype=object)
-    for column in frame.columns:
-        if isinstance(frame[column].dtype, pd.StringDtype):
-            frame[column] = frame[column].astype(object).where(frame[column].notna(), np.nan)
-base.write_h5ad(fragments / "merged_outer.h5ad", compression="gzip", compression_opts=4)
-# Pickles cross the pinned process environments.  Avoid pandas' versioned
-# StringDtype serialisation by using ordinary object barcode indexes.
-index = pd.Index(base.obs_names.astype(str).to_numpy(dtype=object), dtype=object)
-# Explicit deterministic structural vectors, calculated from the retained real
-# count subset only to make alignment easy to inspect.  They are not scVI output.
-counts = base.X.toarray() if hasattr(base.X, "toarray") else np.asarray(base.X)
-weights = np.arange(1, 9, dtype=np.float32)[None, :]
-vectors = (counts[:, :8].astype(np.float32) + weights) / (
-    1.0 + counts[:, :8].sum(axis=1, keepdims=True)
-)
-pd.DataFrame(vectors, index=index).to_pickle(fragments / "X_scvi.pkl")
-pd.DataFrame(vectors[:12, :2], index=index[:12]).to_pickle(fragments / "X_scvi-global_umap.pkl")
-pd.DataFrame(
-    {"scvi-global-1.0_leiden": pd.Categorical(["0", "1"] * 6)}, index=index[:12]
-).to_pickle(fragments / "scvi-global-1.0_leiden.pkl")
-pd.DataFrame(
-    {"scvi-global-1.0:entropy": np.linspace(0.0, 1.0, 12, dtype=np.float32)}, index=index[:12]
-).to_pickle(fragments / "scvi-global-1.0_entropy.pkl")
-# ADATA_EXTEND consumes this pickle as an uns value; it does not require a
-# graph algorithm result for this structural merge test.
-with open(fragments / "scvi-global-1.0_paga.pkl", "wb") as handle:
-    pickle.dump(
-        {"groups": "scvi-global-1.0_leiden", "params": {"groups": "scvi-global-1.0_leiden"}},
-        handle,
-    )
-
-source = ad.read_h5ad("source59.h5ad")
-source_index = pd.Index(source.obs_names.astype(str).to_numpy(dtype=object), dtype=object)
-for name, modulus, offset in (
-    ("test_doubletdetection", 7, 0), ("test_scrublet", 9, 0), ("test_solo", 11, 0)
-):
-    values = np.fromiter(
-        ((position + offset) % modulus == 0 for position in range(source.n_obs)), dtype=bool
-    )
-    pd.DataFrame({name: values}, index=source_index).to_pickle(doublets / f"{name}.pkl")
 '''
