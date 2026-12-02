@@ -32,6 +32,8 @@ This branch contains test data to be used for automated testing with the [nf-cor
 
 `scripts/make_chrx_subset.py`, `scripts/filter_pairs.py`, `scripts/package_chrx_subset.sh`: Scripts used to make `chrX_subset/`
 
+`chrX_subset/samplesheet/validation/`: Small samplesheets and contrastsheets for the input validation tests of nf-core/rnasplice, each with the one feature the test is about: legacy, new and mixed contrastsheet headers, a missing target, duplicate ids, a variable that is not `condition`, and a `blocking` column. The samplesheets list the genome BAM files of the four samples with a `batch` column that is crossed with `condition` and has quoted values with a space and a comma, is constant, differs between two values only in a space, has a trailing space, is the same as `condition`, or follows a `condition` that contains a comma.
+
 `chrX_subset/samplesheet/samplesheet_with_bams.csv`, `chrX_subset/testdata/rnaseq/`: The `samplesheet_with_bams.csv` of an nf-core/rnaseq run on the minimal test dataset, with a `condition` column added, and the genome BAM, transcriptome BAM and transcript FASTA files it lists, for testing the hand-off from nf-core/rnaseq to nf-core/rnasplice
 
 ## Minimal test dataset origin
