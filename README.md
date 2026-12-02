@@ -36,6 +36,8 @@ This branch contains test data to be used for automated testing with the [nf-cor
 
 `chrX_subset/testdata/splicingsummary/`: Inputs of the splicing summary tests of nf-core/rnasplice, described in the same section
 
+`chrX_subset/testdata/stager/`: Inputs of the stageR test of nf-core/rnasplice, described in the same section
+
 `chrX_subset/samplesheet/samplesheet_with_bams.csv`, `chrX_subset/testdata/rnaseq/`: The `samplesheet_with_bams.csv` of an nf-core/rnaseq run on the minimal test dataset, with a `condition` column added, and the genome BAM, transcriptome BAM and transcript FASTA files it lists, for testing the hand-off from nf-core/rnaseq to nf-core/rnasplice
 
 ## Minimal test dataset origin
@@ -221,6 +223,15 @@ Inputs of the splicing summary of the MultiQC report. A contrast is called `A-B`
 |  | `sample_conditions_4v4.csv` | Four samples per condition |
 |  | `sample_conditions_concordance.csv` | Three samples, two in condition A |
 |  | `gene_annotation.tsv` | Gene id, name and biotype of three genes |
+
+#### `chrX_subset/testdata/stager/`
+
+Inputs of the module that runs stageR on the results of DEXSeq. The contrast is called `treatment-control`.
+
+| File | Content |
+| --- | --- |
+| `DEXSeqResults.treatment-control.tsv` | 15 exon bin results of DEXSeq, with the gene, bin and p-value columns stageR reads |
+| `perGeneQValue.treatment-control.tsv` | The gene-level q-values of the same genes |
 
 ## Full test dataset origin
 
