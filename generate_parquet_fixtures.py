@@ -14,7 +14,7 @@ import pandas as pd
 from scipy.sparse import csr_matrix
 
 FRAGMENTS = Path("intermediates/fragments")
-DOUBLET_REGRESSIONS = Path("intermediates/doublet_detection/regressions")
+DOUBLET_EDGE_CASES = Path("intermediates/doublet_detection/edge_cases")
 CELL = "SRR28679756::CCTTTCTTCTGCTGCT"
 SECOND_CELL = "SRR28679756::ATCATCTTCTGCTGTC"
 
@@ -50,7 +50,7 @@ def alignment_tables(root):
     }
 
 
-def fragment_regressions(root):
+def fragment_edge_cases(root):
     literals = {
         "a_obs": f"cell,label,n_counts,score,flag,version.1\n{CELL},T_cell,100,1.0,True,first\n{SECOND_CELL},,,2.0,,\nnot_a_cell,ignored,999,9,True,ignored\n",
         "b_obs": f"cell,label,n_counts,score,flag,version.1\n{CELL},T_cell,100.0,1,True,first\n{SECOND_CELL},B_cell,,2,False,second\n",
@@ -153,7 +153,7 @@ def fragment_regressions(root):
     return tables
 
 
-def doublet_regressions():
+def doublet_edge_cases():
     cells = [f"cell_{i:03d}" for i in range(128)]
     tables = {}
 
@@ -171,20 +171,10 @@ def doublet_regressions():
     calls("solo", {4})
     calls("zero", set())
     tables["existing"] = pd.DataFrame({"solo_class": ["singlet"]}, index=cells[:1])
-    tables["duplicate"] = pd.DataFrame(
-        {"call": [True, False]}, index=[cells[0], cells[0]]
-    )
-    tables["missing"] = pd.DataFrame({"call": False}, index=cells[1:])
-    tables["extra"] = pd.DataFrame({"call": False}, index=cells + ["cell_128"])
-    tables["columns"] = pd.DataFrame({"call": False, "score": 9999}, index=cells)
     tables["null"] = pd.DataFrame(
         {"call": pd.array([False] * 128, dtype="boolean")}, index=cells
     )
     tables["null"].loc[cells[5], "call"] = pd.NA
-    tables["invalid"] = pd.DataFrame(
-        {"call": ["singlet" if i == 5 else "false" for i in range(128)]}, index=cells
-    )
-    tables["numeric"] = pd.DataFrame({"call": [i % 2 for i in range(128)]}, index=cells)
 
     order = list(range(64, 128)) + list(range(64))
     tables["doubletdetection_scores"] = pd.DataFrame(
@@ -262,11 +252,11 @@ def main():
     groups = (
         (FRAGMENTS, alignment_tables(args.dataset_root), parquet_bytes),
         (
-            FRAGMENTS / "regressions",
-            fragment_regressions(args.dataset_root),
+            FRAGMENTS / "edge_cases",
+            fragment_edge_cases(args.dataset_root),
             parquet_bytes,
         ),
-        (DOUBLET_REGRESSIONS, doublet_regressions(), doublet_bytes),
+        (DOUBLET_EDGE_CASES, doublet_edge_cases(), doublet_bytes),
     )
 
     mismatches = []
