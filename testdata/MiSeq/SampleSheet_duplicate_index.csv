@@ -1,0 +1,11 @@
+[Header]
+
+[Reads]
+110
+
+[Settings]
+
+[Data]
+Sample_ID,Sample_Name,index,Sample_Project
+Sample1,Sample1,ATTACTCG,
+Sample2,Sample2,ATTACTCG,
