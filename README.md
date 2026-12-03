@@ -4,6 +4,10 @@ Test data to be used for automated testing with the nf-core pipelines
 
 ## Test data for Demultiplex
 
+Data also used by modules lives on the
+[`modules` branch](https://github.com/nf-core/test-datasets/tree/modules/data/genomics/homo_sapiens),
+and the samplesheets on this branch point there when possible.
+
 ### Illumina Runfolders
 
 #### MiSeq
