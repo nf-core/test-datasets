@@ -1,0 +1,11 @@
+[Header]
+
+[Reads]
+110
+
+[Settings]
+AdapterRead1,AGATCGGAAGAGCACACGTCTGAACTCCAGTCA
+
+[Data]
+Sample_ID,Sample_Name,Description,Sample_Project
+Sample1,Sample1,,
