@@ -577,6 +577,7 @@ The earth sciences folder contain subfolders for different data formats encounte
     - bcl:
       - flowcell.tar.gz: bcl data generated on a MiSeq sequencer. Contains only data for the first tile.
       - flowcell_samplesheet.csv: SampleSheet for data on flowcell
+      - flowcell_samplesheet_adapters.csv: Same as `flowcell_samplesheet.csv` with `AdapterRead1` in `[Settings]`, for adapter-trimming tests.
       - flowcell_samplesheet.v1.csv: Illumina SampleSheet in IEM V1 (bcl2fastq) format — dual-index, 5 samples across 2 projects and 2 lanes. For samplesheet validation/parsing tests only; not intended to be run against `flowcell.tar.gz`.
       - flowcell_samplesheet.v2.csv: Illumina SampleSheet in BCLConvert V2 format — dual-index, 5 samples across 2 projects and 2 lanes. For samplesheet validation/parsing tests only; not intended to be run against `flowcell.tar.gz`.
       - flowcell_samplesheet_b.v1.csv: Illumina SampleSheet in IEM V1 (bcl2fastq) format — dual-index, 5 samples across 2 projects and lanes 3–4. Companion to `flowcell_samplesheet.v1.csv` for samplesheet merge tests.
