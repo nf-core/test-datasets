@@ -986,6 +986,63 @@ mkdir metacache
 metacache build test-db-metacache metacache/ -taxonomy ncbi_taxonomy
 ```
 
+#### sourmash
+
+The following steps were performed using sourmash (v4.9.4), NCBI Datasets (v18.32.0) and TaxonKit (v0.20.0), following the full test data from above.
+Two accessions (GCA_000016085.1, GCA_000018265.1) contained no genome sequence when downloaded, so they were not included. The final database contains 89 genomes.
+
+Unzip the genome FASTA files:
+
+```bash
+for i in meslier2022_fasta/*.zip; do
+    unzip "$i" 'ncbi_dataset/data/*/*.fna' -d meslier2022_fasta/
+done
+```
+
+Sketch each genome separately, using the assembly accession as the signature name
+
+```bash
+mkdir -p sourmash_sigs
+for dir in meslier2022_fasta/ncbi_dataset/data/*/; do
+    acce=$(basename "$dir")
+    sourmash sketch dna -p k=31,scaled=1000 --name "$acce" -o "sourmash_sigs/${acce}.sig" "$dir"*.fna
+done
+```
+
+Combine signatures into a single database:
+
+```bash
+sourmash sig cat sourmash_sigs/*.sig -o sourmash-db.zip
+```
+
+Create lineages file, mapping each accession to its NCBI taxonomy:
+
+```bash
+ls meslier2022_fasta/ncbi_dataset/data/ > accessions.txt
+datasets summary genome accession --inputfile accessions.txt --as-json-lines \
+    | dataformat tsv genome --fields accession,organism-tax-id > acc_taxid.tsv
+
+mkdir -p taxonkit_db
+curl -L -o taxdump.tar.gz https://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz
+tar -xzf taxdump.tar.gz -C taxonkit_db
+
+{
+    echo "ident,superkingdom,phylum,class,order,family,genus,species"
+    tail -n +2 acc_taxid.tsv \
+        | taxonkit reformat2 --data-dir taxonkit_db -I 2 \
+        | cut -f1,3 \
+        | tr '\t;' ',,'
+} > lineages.csv
+gzip lineages.csv
+```
+
+Package the sourmash database and lineages file into a single tarball:
+
+```bash
+mkdir -p sourmash
+mv sourmash-db.zip lineages.csv.gz sourmash/
+tar -czf sourmash.tar.gz sourmash/
+```
 
 ## Database Archive Creation
 
