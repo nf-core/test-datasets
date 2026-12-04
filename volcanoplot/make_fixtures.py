@@ -1,4 +1,4 @@
-"""Generate small DE tables for the plotting regression scenarios."""
+"""Generate small DE tables for the volcano plot tests."""
 
 from __future__ import annotations
 
@@ -9,11 +9,9 @@ import numpy as np
 import pandas as pd
 
 FILENAMES = [
-    "two_groups_results.parquet",
     "two_groups_one_panel_results.parquet",
     "three_groups_results.parquet",
     "sparse_groups_results.parquet",
-    "one_panel_results.parquet",
     "missing_pvalues_results.parquet",
     "raw_pvalues_results.parquet",
     "condition:leiden:11:wilcoxon_results.parquet",
@@ -43,7 +41,7 @@ def table(groups: list[str]) -> pd.DataFrame:
 
 
 def build_fixtures(output_dir: str | Path, seed: int = 42) -> list[str]:
-    """Build eight deterministic Parquet edge cases without touching old outputs."""
+    """Write deterministic Parquet fixtures."""
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     two_groups = table(["B", "A"])
@@ -54,19 +52,15 @@ def build_fixtures(output_dir: str | Path, seed: int = 42) -> list[str]:
     three_groups = table(["C", "B", "A"])
     sparse_groups = three_groups.copy()
     sparse_groups.loc[sparse_groups["group"] == "C", ["pvalue", "padj"]] = float("nan")
-    one_panel = sparse_groups.copy()
-    one_panel.loc[one_panel["group"] == "A", ["pvalue", "padj"]] = float("nan")
     missing_pvalues = table(["A"])
     missing_pvalues[["pvalue", "padj"]] = float("nan")
     raw_pvalues = table(["A"])
     raw_pvalues["padj"] = float("nan")
 
     frames = {
-        "two_groups": two_groups,
         "two_groups_one_panel": two_groups_one_panel,
         "three_groups": three_groups,
         "sparse_groups": sparse_groups,
-        "one_panel": one_panel,
         "missing_pvalues": missing_pvalues,
         "raw_pvalues": raw_pvalues,
         "condition:leiden:11:wilcoxon": two_groups,

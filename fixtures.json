@@ -16,7 +16,7 @@
   "stages": {
     "source": ["pbmc", "misc"],
     "structural": ["anndata-variations", "intermediates/merge_embeddings", "volcanoplot"],
-    "analysis": ["pbmc", "intermediates/fragments", "intermediates/doublet_detection"],
+    "analysis": ["pbmc", "intermediates/fragments"],
     "reference": ["extension_base"],
     "singler": ["singleR"]
   },
@@ -120,7 +120,7 @@
     },
     "intermediates": {
       "stage": "analysis",
-      "paths": ["intermediates/fragments/*", "intermediates/doublet_detection/*", "intermediates/merge_embeddings/*.h5ad"],
+      "paths": ["intermediates/fragments/merged_outer.h5ad", "intermediates/merge_embeddings/*.h5ad"],
       "representation": "only alignment-specific or materially expensive production derivatives",
       "contracts": ["Fragment indices and AnnData axes are generated together."]
     },
