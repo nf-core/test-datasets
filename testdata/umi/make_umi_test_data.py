@@ -150,14 +150,16 @@ def add_umis(pairs, n_copies, n_twins, rng):
 
 def open_out(path):
     # No file name and a fixed mtime in the gzip header keep the output byte-identical between runs
-    return gzip.GzipFile(filename="", mode="wb", fileobj=open(path, "wb"), mtime=0, compresslevel=9)
+    raw = open(path, "wb")
+    return raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0, compresslevel=9)
 
 
 def write_reads(pairs, molecules, outdir, prefix, flowcell, read_names, umi_qual, truth):
     paths = [f"{outdir}/{prefix}_R1.fastq.gz", f"{outdir}/{prefix}_R2.fastq.gz"]
     if read_names:
         paths += [f"{outdir}/{prefix}_names_R1.fastq.gz", f"{outdir}/{prefix}_names_R2.fastq.gz"]
-    handles = [open_out(path) for path in paths]
+    files = [open_out(path) for path in paths]
+    handles = [gz for _, gz in files]
     for n, (i, umi1, umi2, role, family) in enumerate(molecules):
         seq1, qual1, seq2, qual2 = pairs[i]
         name = f"UMISIM:1:{flowcell}:1:{1101 + n // 10000}:{1000 + n % 10000}:{1000 + n}"
@@ -168,8 +170,10 @@ def write_reads(pairs, molecules, outdir, prefix, flowcell, read_names, umi_qual
             handles[3].write(f"@{name}:{umi1}+{umi2}\n{seq2}\n+\n{qual2}\n".encode())
         if truth:
             truth.write(f"{prefix}\t{name}\t{role}\t{family}\t{umi1}\t{umi2}\n")
-    for handle in handles:
-        handle.close()
+    # GzipFile.close() leaves a file object it was given open
+    for raw, gz in files:
+        gz.close()
+        raw.close()
     return paths
 
 
