@@ -6,15 +6,15 @@ The other test reads on this branch don't work for this. `SRR389222` is 36 bp, 2
 
 ## Files
 
-| Path                                          | Contents                                                                                   | Reference                     |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------ | ----------------------------- |
-| `testdata/umi/bisulfite_umi_R1.fastq.gz`      | 2,650 simulated directional bisulfite read pairs, 100 bp, inline 8 bp UMI on each read     | `reference/genome.fa`         |
-| `testdata/umi/bisulfite_umi_R2.fastq.gz`      | Read 2 of the above                                                                        | `reference/genome.fa`         |
-| `testdata/umi/bisulfite_umi_names_R1.fastq.gz` | The same read pairs, 92 bp, with the UMIs in the read names instead                        | `reference/genome.fa`         |
-| `testdata/umi/bisulfite_umi_names_R2.fastq.gz` | Read 2 of the above                                                                        | `reference/genome.fa`         |
-| `testdata/umi/taps_umi_R1.fastq.gz`           | 5,200 TAPS read pairs from `testdata/taps`, 88 bp, inline 8 bp UMI on each read            | `reference/genome_taps.fa.gz` |
-| `testdata/umi/taps_umi_R2.fastq.gz`           | Read 2 of the above                                                                        | `reference/genome_taps.fa.gz` |
-| `testdata/umi/make_umi_test_data.py`          | The script that made them                                                                  |                               |
+| Path                                           | Contents                                                                               | Reference                     |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------- | ----------------------------- |
+| `testdata/umi/bisulfite_umi_R1.fastq.gz`       | 2,650 simulated directional bisulfite read pairs, 100 bp, inline 8 bp UMI on each read | `reference/genome.fa`         |
+| `testdata/umi/bisulfite_umi_R2.fastq.gz`       | Read 2 of the above                                                                    | `reference/genome.fa`         |
+| `testdata/umi/bisulfite_umi_names_R1.fastq.gz` | The same read pairs, 92 bp, with the UMIs in the read names instead                    | `reference/genome.fa`         |
+| `testdata/umi/bisulfite_umi_names_R2.fastq.gz` | Read 2 of the above                                                                    | `reference/genome.fa`         |
+| `testdata/umi/taps_umi_R1.fastq.gz`            | 5,200 TAPS read pairs from `testdata/taps`, 88 bp, inline 8 bp UMI on each read        | `reference/genome_taps.fa.gz` |
+| `testdata/umi/taps_umi_R2.fastq.gz`            | Read 2 of the above                                                                    | `reference/genome_taps.fa.gz` |
+| `testdata/umi/make_umi_test_data.py`           | The script that made them                                                              |                               |
 
 Inline UMIs are the first 8 bases of each read: read structure `8M+T 8M+T`. In the `_names` files the UMIs are the last colon-separated field of the read name, as `UMI1+UMI2`, as BCL Convert writes them (e.g. `@UMISIM:1:UMIBS01:1:1101:1000:1000:TGGAGAAG+TTGTAATT`).
 
