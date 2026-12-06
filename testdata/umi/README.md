@@ -47,3 +47,5 @@ UMI-aware duplicate marking (fgumi dedup, or `deduplicate_bismark --barcode` wit
 | --------------- | ---------- | -------------------------------- | ----- |
 | `bisulfite_umi` | 2,650      | 500                              | 150   |
 | `taps_umi`      | 5,200      | 1,000                            | 200   |
+
+Checked with nf-core/methylseq `--with_umi` (`tests/umi.nf.test`): every bisulfite pair aligns (bwa-mem3, bwa-meth and Bismark, all unique), 99.8% of the TAPS reads align (bwa-mem and bwa-mem3), and each route flags exactly the PCR copies above.
