@@ -1,3 +1,4 @@
-sample,input,output_path,checksum_md5
-Illumina_annotation,s3://ngi-igenomes/igenomes/PhiX/Illumina/RTA/Annotation/Archives/,s3://ngi-igenomes/igenomes/PhiX/Illumina/RTA/Annotation/,https://raw.githubusercontent.com/nf-core/test-datasets/datasync/test-data/Illumina_annotation_md5.tsv
-benchmark_bed,gs://deepvariant/GIAB_v5q0/HG002_GRCh38_v5.0q_smvar.benchmark.bed,gs://deepvariant/GIAB_v5q0/,https://raw.githubusercontent.com/nf-core/test-datasets/datasync/test-data/bed_md5.tsv
+sample,input,output_path,checksum_md5,md_value
+Illumina_annotation,s3://ngi-igenomes/igenomes/PhiX/Illumina/RTA/Annotation/Archives/,s3://ngi-igenomes/igenomes/PhiX/Illumina/RTA/Annotation/,https://raw.githubusercontent.com/nf-core/test-datasets/datasync/test-data/Illumina_annotation_md5.tsv,
+benchmark_bed,gs://deepvariant/GIAB_v5q0/HG002_GRCh38_v5.0q_smvar.benchmark.bed,gs://deepvariant/GIAB_v5q0/,https://raw.githubusercontent.com/nf-core/test-datasets/datasync/test-data/bed_md5.tsv,
+bed_md5_val,gs://deepvariant/GIAB_v5q0/HG002_GRCh38_v5.0q_smvar.benchmark.bed,gs://deepvariant/GIAB_v5q0/,,3763ab2bc742204fb2db29cc439c5f4b
