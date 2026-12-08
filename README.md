@@ -1068,6 +1068,9 @@ The earth sciences folder contain subfolders for different data formats encounte
       - 'trimmed_ont_Col-0_tets_data_Chr1_5mb_7mb.bam': basecalled, unaligned and trimmed ONT reads from Chromosome 1:5mb-7mb region for Arabidopsis thaliana.
     - plastid
       - 'ddAraThal4.HiFi.reads.fasta': test dataset for plastid reads for Arabidopsis thaliana
+    - srna
+      - 'small_rnas.fasta': 4 Arabidopsis thaliana small RNAs (miR414, TAS3B-5'D9[-], miR156f-5p, miR173-5p; from nanoPARE's EndCut small-RNA list), for sRNA target prediction (gstar)
+      - 'transcripts.fasta': 5 TAIR10 chromosome 2 transcripts, including the miR173-5p targets TAS1C (AT2G39675.1) and TAS2 (AT2G39681.1), for sRNA target prediction (gstar)
   - saccharomyces_cerevisiae
     - samplesheet.csv: sample sheet as used by the nf-core/rnaseq test profile
     - kallisto_results.tar.gz: archive of the kallisto results folder taken from a run of nf-core/rnaseq (a53a004) with the test profile and '--pseudo_aligner kallisto' set,
