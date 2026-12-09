@@ -1261,6 +1261,9 @@ All datasets below are the example datasets bundled with the [MetaProViz](https:
 
 ### generic
 
+- treemix
+  - `test.treemix.gz`: allele counts for five populations across 2,000 SNP rows, documented in [data/generic/treemix/README.md](data/generic/treemix/README.md).
+  - `second.treemix.gz`: a duplicate count file with a distinct name for input validation tests.
 - config
   - agat_config.yaml: AGAT config file for v1.4.0 taken from <https://raw.githubusercontent.com/NBISweden/AGAT/v1.4.0/share/agat_config.yaml>
   - bppml.bpp: parameters file to run model M0/YN98 with bppml from bppsuite.
@@ -1294,6 +1297,7 @@ All datasets below are the example datasets bundled with the [MetaProViz](https:
   - mammals_aa_msa_small.fasta: protein alignment of a very short protein (5 sequences, 10 aa)
   - mammals_codon_tree_small.nwk: phylogenetic tree for mammals_codon/aa_msa_small.fasta
 - newick
+  - treemix_starting.nwk: starting tree for the five population labels in the TreeMix allele-count fixtures.
   - gene_tree.nwk: phylogenetic gene tree of 6 generated species with duplication events.
   - species_tree.nwk: cladogram of 6 generated species.
 - notebooks
