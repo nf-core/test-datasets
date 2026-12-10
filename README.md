@@ -349,6 +349,8 @@ The earth sciences folder contain subfolders for different data formats encounte
     - test_reference.cnn: synthetic chr22 copy number reference profile (with gc, rmask, spread columns) built manually from the above bins for cnvkit module testing.
     - test.cnr: copy number ratio file produced by running `cnvkit.py fix` on the test.targetcoverage.cnn, test.antitargetcoverage.cnn and test_reference.cnn files.
     - test.cns: copy number segment file produced by running `cnvkit.py segment` on the test.cnr file.
+    - target.bed: bed file containing target regions that can be used for testing cnvkit modules. compatible with test_reference.cnn
+    - antitarget.bed: bed file containing the antitarget regions that can be used for testing cnvkit modules. compatible with test_reference.cnn.
   - ccnv
     - full test data suite for ccnv modules. Description at `data/genomics/homo_sapiens/ccnv/README.md`
   - demultiplexing
