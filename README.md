@@ -28,6 +28,8 @@ In `testdata`, there will be one directory for file type, e.g. `fastq`, `bam`, `
 
 TSV input versions of FASTQ and BAM files exists for all files below.
 
+`samplesheet_merging_v3.csv`: nf-core/eager 3+ samplesheet for the `test_merging` profile. Two samples with the same three library IDs each, from the FASTQ and BAM files below: paired-end and single-end lanes of one library, input BAMs on two lanes, a library given as FASTQ and as BAM, and three damage treatments per sample. It forces every merging level (pairment, lane, library) to check that no output file names collide.
+
 **fastq**
 
 This contains two paired end samples which are the default test samples.
