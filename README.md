@@ -7,7 +7,7 @@ Oxford Nanopore amplicon reads. The pipeline's `test` and `test_full` profiles a
 
 | | |
 | --- | --- |
-| **Data** | Simulated Oxford Nanopore reads of the ABO exon 2-7 amplicon, one sample per common ABO genotype |
+| **Data** | Simulated Oxford Nanopore reads of the ABO exon 2-7 amplicon, one sample per common ABO genotype, plus four A2 samples |
 | **Human data** | None. Every read is generated from public ISBT allele definitions on the NG_006669.2 reference |
 | **Truth** | Known by construction: `simulation/truth.tsv` lists each sample's two alleles and the reads drawn from each |
 | **Reproducible** | `simulation/simulate_abo_reads.py` with a fixed seed regenerates the FASTQs byte for byte |
@@ -33,8 +33,9 @@ Simulation also has advantages of its own:
 
 ```
 abotyper/
-├── ABO_<genotype>_barcode<NN>.fastq.gz   simulated reads, one sample per common ABO genotype (10 files)
-├── samplesheet_test_abotyper.csv          samplesheet of the 10 samples (-profile test and test_full)
+├── ABO_<genotype>_barcode<NN>.fastq.gz   simulated reads: one sample per common ABO genotype and four A2 samples (14 files)
+├── samplesheet_test_abotyper.csv          samplesheet of the first 10 samples (nf-core/abotyper 1.0.0)
+├── samplesheet_test_abotyper_a2.csv       samplesheet of all 14 samples, with the A2 samples (from nf-core/abotyper 1.1.0)
 ├── simulation/                            how the reads were made
 │   ├── simulate_abo_reads.py
 │   ├── alleles.fasta                      the allele sequences the reads were drawn from
@@ -65,6 +66,14 @@ Clair3 is restricted to the exon 2-7 region `NG_006669.2:17950-24700` (`assets/r
 | ABO_O1O1_barcode08 | ABO\*O.01.01 | ABO\*O.01.01 | OO | 100 |
 | ABO_O1O2_barcode09 | ABO\*O.01.01 | ABO\*O.02.01 | OO | 100 |
 | ABO_O2O2_barcode10 | ABO\*O.02.01 | ABO\*O.02.01 | OO | 100 |
+| ABO_A2O1_barcode11 | ABO\*A2.01 | ABO\*O.01.01 | AO (A2) | 100 |
+| ABO_A1A2_barcode12 | ABO\*A1.01 | ABO\*A2.01 | AA (A1/A2) | 100 |
+| ABO_A2B_barcode13 | ABO\*A2.01 | ABO\*B.01 | AB (A2B) | 100 |
+| ABO_A206O1_barcode14 | ABO\*A2.06 | ABO\*O.01.01 | AO (A2) | 100 |
+
+The four A2 samples test the A1/A2 subtyping: A2 with O, with B and with A1, and ABO\*A2.06, which carries
+c.1061delC without c.467C>T. They were added after the first ten in the simulation, so the first ten files are
+unchanged.
 
 `simulation/truth.tsv` gives the number of reads drawn from each allele.
 
