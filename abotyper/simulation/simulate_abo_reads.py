@@ -49,6 +49,11 @@ SAMPLES = {
     "ABO_O1O1_barcode08": ("ABO*O.01.01", "ABO*O.01.01", 100),
     "ABO_O1O2_barcode09": ("ABO*O.01.01", "ABO*O.02.01", 100),
     "ABO_O2O2_barcode10": ("ABO*O.02.01", "ABO*O.02.01", 100),
+    # A2 samples, added after the first ten so that those stay byte-identical (one random stream, in this order)
+    "ABO_A2O1_barcode11": ("ABO*A2.01", "ABO*O.01.01", 100),
+    "ABO_A1A2_barcode12": ("ABO*A1.01", "ABO*A2.01", 100),
+    "ABO_A2B_barcode13": ("ABO*A2.01", "ABO*B.01", 100),
+    "ABO_A206O1_barcode14": ("ABO*A2.06", "ABO*O.01.01", 100),
 }
 
 P_SUB, P_INS, P_DEL = 0.004, 0.002, 0.003

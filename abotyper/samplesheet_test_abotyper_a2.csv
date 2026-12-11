@@ -1,0 +1,15 @@
+sample,fastq_1
+ABO_BB_barcode05,https://raw.githubusercontent.com/nf-core/test-datasets/refs/heads/abotyper/abotyper/ABO_BB_barcode05.fastq.gz
+ABO_O1O2_barcode09,https://raw.githubusercontent.com/nf-core/test-datasets/refs/heads/abotyper/abotyper/ABO_O1O2_barcode09.fastq.gz
+ABO_AO1_barcode03,https://raw.githubusercontent.com/nf-core/test-datasets/refs/heads/abotyper/abotyper/ABO_AO1_barcode03.fastq.gz
+ABO_AB_barcode02,https://raw.githubusercontent.com/nf-core/test-datasets/refs/heads/abotyper/abotyper/ABO_AB_barcode02.fastq.gz
+ABO_AA_barcode01,https://raw.githubusercontent.com/nf-core/test-datasets/refs/heads/abotyper/abotyper/ABO_AA_barcode01.fastq.gz
+ABO_O2O2_barcode10,https://raw.githubusercontent.com/nf-core/test-datasets/refs/heads/abotyper/abotyper/ABO_O2O2_barcode10.fastq.gz
+ABO_BO2_barcode07,https://raw.githubusercontent.com/nf-core/test-datasets/refs/heads/abotyper/abotyper/ABO_BO2_barcode07.fastq.gz
+ABO_BO1_barcode06,https://raw.githubusercontent.com/nf-core/test-datasets/refs/heads/abotyper/abotyper/ABO_BO1_barcode06.fastq.gz
+ABO_AO2_barcode04,https://raw.githubusercontent.com/nf-core/test-datasets/refs/heads/abotyper/abotyper/ABO_AO2_barcode04.fastq.gz
+ABO_O1O1_barcode08,https://raw.githubusercontent.com/nf-core/test-datasets/refs/heads/abotyper/abotyper/ABO_O1O1_barcode08.fastq.gz
+ABO_A2O1_barcode11,https://raw.githubusercontent.com/nf-core/test-datasets/refs/heads/abotyper/abotyper/ABO_A2O1_barcode11.fastq.gz
+ABO_A1A2_barcode12,https://raw.githubusercontent.com/nf-core/test-datasets/refs/heads/abotyper/abotyper/ABO_A1A2_barcode12.fastq.gz
+ABO_A2B_barcode13,https://raw.githubusercontent.com/nf-core/test-datasets/refs/heads/abotyper/abotyper/ABO_A2B_barcode13.fastq.gz
+ABO_A206O1_barcode14,https://raw.githubusercontent.com/nf-core/test-datasets/refs/heads/abotyper/abotyper/ABO_A206O1_barcode14.fastq.gz
