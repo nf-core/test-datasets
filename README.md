@@ -118,5 +118,26 @@ The reference sequences keep their database names, `<db>_<taxid>_<n>`, so the ta
 test_data/diamond_taxonomy/proteins.faa.gz
 ```
 
+### eggNOG subworkflow test database
+
+Added for the eggNOG subworkflow test in nf-core/metatdenovo ([issue #576](https://github.com/nf-core/metatdenovo/issues/576)), which runs eggNOG-mapper on batches of proteins.
+The full eggNOG database is over 10 GB compressed.
+
+The files have the names and compression of the official downloads, so the test passes them as `--eggnog_db_url`, `--eggnog_dmnd_url` and `--eggnog_taxa_url`:
+
+* `eggnog.db.gz`: `data/delete_me/eggnogmapper/eggnog.db` from the `modules` branch, gzipped.
+  It holds two proteins.
+* `eggnog_proteins.dmnd.gz`: the 12 proteins of `data/genomics/sarscov2/genome/proteome.fasta` from the `modules` branch, formatted with `diamond makedb` (diamond 2.0.15, in `quay.io/biocontainers/eggnog-mapper:2.1.13--pyhdfd78af_2`) and gzipped.
+* `eggnog.taxa.tar.gz`: placeholders for `eggnog.taxa.db` and `eggnog.taxa.db.traverse.pkl`, without any taxa.
+
+Only `ENSSASP00005000002.1` is in both `eggnog.db` and the DIAMOND database, so only proteins similar to it get an annotation ("threonine synthase").
+The annotation itself has no biological meaning.
+
+```
+test_data/eggnog/eggnog.db.gz
+test_data/eggnog/eggnog_proteins.dmnd.gz
+test_data/eggnog/eggnog.taxa.tar.gz
+```
+
 
 [^1]: From [stackoverflow](https://stackoverflow.com/a/60846265/11502856)
