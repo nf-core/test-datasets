@@ -85,6 +85,30 @@ Used as the default `--hmm` value (with `--hmm_name 16S_rRNA`) for the pipeline'
 
 `resolvetaxonomy_test.tax`: a separate taxonomy file for the same two sequence names, but with deliberately _different_ (and clearly distinguishable -- `Archaea` rather than `Bacteria`) lineages than what's embedded in `resolvetaxonomy_test_embedded.fasta`'s headers. Used to test that an explicitly provided `--taxonomy` file always wins over embedded header text, with a warning rather than silently using the wrong source.
 
+### Taxonomy backbone fixtures
+
+Fixtures for the taxonomy backbone check, which compares the lineages of the input taxonomy with the Catalogue of Life (COL).
+The COL data are a subset of lines of the COL monthly release of 2026-12-04: Bánki O, Roskov Y, et al. (2026). Catalogue of Life (COL26 Base). Catalogue of Life, Amsterdam, Netherlands. ISSN 2405-8858. [doi:10.48580/dgzzv](https://doi.org/10.48580/dgzzv). Licence CC BY 4.0; modified: a subset of lines.
+
+- `col_mini_txtree.zip`: that release's TextTree cut down to the lines of the names the tests use and their ancestors, with its `metadata.yaml` (277 lines, 183 names at the ranks of the name table, in Bacillati (Bacteria), Animalia, Plantae, Fungi, Chromista and Protozoa). It holds, among others, the homonyms _Leichhardtia_ (an Apocynaceae genus, a snail, and synonyms of _Callitris_ and _Dendrophyllanthus_), _Morus_ (the mulberry and the gannet), _Pteridium_ (the bracken and a red alga) and _Phaseolus_ (the bean, a bivalve and a fossil alga); synonyms such as _Marsdenia australis_, _Anagallis arvensis_ and _Gentiana epichysantha_; the misapplied name _Ophryotrocha scutella_ auct.; and names written with a hybrid sign, a Unicode hyphen or Cyrillic letters. `dataset-317052.txtree` is a copy of nf-core/taxmarker's `tests/bin/taxonomybackbone/col_mini.txtree`. Used by `TAXONOMYBACKBONE_BUILD`'s test and the `test_taxonomy_backbone` profile.
+- `col_mini.names.tsv`: the name table `TAXONOMYBACKBONE_BUILD` makes of that archive. Used by `TAXONOMYBACKBONE_CHECK`'s tests.
+- `taxonomybackbone_test.tax`: the sequences of `sativa_test.phy` filed under UNITE-style plant lineages, among them _Leichhardtia_ under Pinales/Cupressaceae and _Swartzia_ under Dicranales/Ditrichaceae, which COL gives as Apocynaceae and Fabaceae genera.
+- `taxonomybackbone_cases.tax`: one lineage per kind of name the check meets, for `TAXONOMYBACKBONE_CHECK`'s test: a species spelled with another Latin ending, a near spelling, another name of the same stem (_Cercospora caricis_, not _caricae_), placeholders, a named hybrid, a synonym that merges two species of the input, a synonym renamed with its genus (_Marsdenia australis_), an order COL places elsewhere (_Polygala_ under Polygalales, with _Abarema_ giving the input's own Fabales), a kingdom the sources disagree on and a misapplied name.
+- `taxonomybackbone_cache/`: the name table (gzipped) and info file built from `col_mini_txtree.zip`, named as the `col` release of nf-core/taxmarker's `conf/taxonomy_backbones.config` (`col_2026-12-04`), so that the `test_taxonomy_backbone_cached` profile finds them and checks that a cached release is reused without a download. Rebuild it whenever `col_mini_txtree.zip` changes.
+- `gtdb_archaea_16s.tax` is also used by `TAXONOMYBACKBONE_CHECK`'s test: GTDB lineages are skipped as prokaryotes.
+
+To rebuild them from nf-core/taxmarker's `tests/bin/taxonomybackbone/`, with the pipeline's `bin/` on the `PATH` (the dates make the zip identical; `touch` takes local time):
+
+```bash
+cp col_mini.txtree dataset-317052.txtree
+touch -t 202612040000 dataset-317052.txtree metadata.yaml
+zip -X col_mini_txtree.zip dataset-317052.txtree metadata.yaml
+taxonomybackbonebuild.py col_mini_txtree.zip names.tsv.gz info.tsv
+gzip -dc names.tsv.gz > col_mini.names.tsv
+gzip -dc names.tsv.gz | gzip -n -9 > taxonomybackbone_cache/col_2026-12-04.names.tsv.gz
+cp info.tsv taxonomybackbone_cache/col_2026-12-04.info.tsv
+```
+
 ## Support
 
 For further information or help, don't hesitate to get in touch on our [Slack organisation](https://nf-co.re/join/slack) (a tool for instant messaging).
