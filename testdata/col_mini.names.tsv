@@ -1,0 +1,184 @@
+name	rank	kingdom	status	accepted_name	classification	id	extinct
+Bacilli	class	Bacillati	accepted		phylum:Bacillota		
+Caryophanales	order	Bacillati	accepted		phylum:Bacillota;class:Bacilli		
+Bacillaceae	family	Bacillati	accepted		phylum:Bacillota;class:Bacilli;order:Caryophanales		
+Bacillus	genus	Bacillati	accepted		phylum:Bacillota;class:Bacilli;order:Caryophanales;family:Bacillaceae		
+Insecta	class	Animalia	accepted		phylum:Arthropoda		
+Lepidoptera	order	Animalia	accepted		phylum:Arthropoda;class:Insecta		
+Sphingidae	family	Animalia	accepted		phylum:Arthropoda;class:Insecta;order:Lepidoptera		
+Gnathothlibus	genus	Animalia	accepted		phylum:Arthropoda;class:Insecta;order:Lepidoptera;family:Sphingidae		
+Chromis	genus	Animalia	synonym	Gnathothlibus	phylum:Arthropoda;class:Insecta;order:Lepidoptera;family:Sphingidae		
+Phasmida	order	Animalia	accepted		phylum:Arthropoda;class:Insecta		
+Bacillidae	family	Animalia	accepted		phylum:Arthropoda;class:Insecta;order:Phasmida		
+Bacillus	genus	Animalia	accepted		phylum:Arthropoda;class:Insecta;order:Phasmida;family:Bacillidae		
+Coleoptera	order	Animalia	accepted		phylum:Arthropoda;class:Insecta		
+Carabidae	family	Animalia	accepted		phylum:Arthropoda;class:Insecta;order:Coleoptera		
+Carabus	genus	Animalia	accepted		phylum:Arthropoda;class:Insecta;order:Coleoptera;family:Carabidae		
+Carabus violaceus	species	Animalia	accepted		phylum:Arthropoda;class:Insecta;order:Coleoptera;family:Carabidae;genus:Carabus		
+Teleostei	class	Animalia	accepted		phylum:Chordata		
+Cichliformes	order	Animalia	accepted		phylum:Chordata;class:Teleostei		
+Cichlidae	family	Animalia	accepted		phylum:Chordata;class:Teleostei;order:Cichliformes		
+Chromis	genus	Animalia	provisionally accepted		phylum:Chordata;class:Teleostei;order:Cichliformes;family:Cichlidae		
+Tilapia	genus	Animalia	accepted		phylum:Chordata;class:Teleostei;order:Cichliformes;family:Cichlidae		
+Chromis	genus	Animalia	synonym	Tilapia	phylum:Chordata;class:Teleostei;order:Cichliformes;family:Cichlidae		
+Mugiliformes	order	Animalia	accepted		phylum:Chordata;class:Teleostei		
+Mugilidae	family	Animalia	accepted		phylum:Chordata;class:Teleostei;order:Mugiliformes		
+Crenimugil	genus	Animalia	accepted		phylum:Chordata;class:Teleostei;order:Mugiliformes;family:Mugilidae		
+Moolgarda	genus	Animalia	synonym	Crenimugil	phylum:Chordata;class:Teleostei;order:Mugiliformes;family:Mugilidae		
+Moolgarda	genus	Animalia	provisionally accepted		phylum:Chordata;class:Teleostei;order:Mugiliformes;family:Mugilidae		
+Pomacentridae	family	Animalia	accepted		phylum:Chordata;class:Teleostei		
+Chromis	genus	Animalia	accepted		phylum:Chordata;class:Teleostei;family:Pomacentridae		
+Aves	class	Animalia	accepted		phylum:Chordata		
+Suliformes	order	Animalia	accepted		phylum:Chordata;class:Aves		
+Sulidae	family	Animalia	accepted		phylum:Chordata;class:Aves;order:Suliformes		
+Morus	genus	Animalia	accepted		phylum:Chordata;class:Aves;order:Suliformes;family:Sulidae		
+Gastropoda	class	Animalia	accepted		phylum:Mollusca		
+Planorbidae	family	Animalia	accepted		phylum:Mollusca;class:Gastropoda		
+Leichhardtia	genus	Animalia	accepted		phylum:Mollusca;class:Gastropoda;family:Planorbidae		
+Bivalvia	class	Animalia	accepted		phylum:Mollusca		
+Nuculanida	order	Animalia	accepted		phylum:Mollusca;class:Bivalvia		
+Phaseolidae	family	Animalia	accepted		phylum:Mollusca;class:Bivalvia;order:Nuculanida		
+Phaseolus	genus	Animalia	accepted		phylum:Mollusca;class:Bivalvia;order:Nuculanida;family:Phaseolidae		
+Polychaeta	class	Animalia	accepted		phylum:Annelida		
+Eunicida	order	Animalia	accepted		phylum:Annelida;class:Polychaeta		
+Dorvilleidae	family	Animalia	accepted		phylum:Annelida;class:Polychaeta;order:Eunicida		
+Ophryotrocha	genus	Animalia	accepted		phylum:Annelida;class:Polychaeta;order:Eunicida;family:Dorvilleidae		
+Ophryotrocha scutellus	species	Animalia	accepted		phylum:Annelida;class:Polychaeta;order:Eunicida;family:Dorvilleidae;genus:Ophryotrocha		
+Ophryotrocha scutella	species	Animalia	misapplied	Ophryotrocha scutellus	phylum:Annelida;class:Polychaeta;order:Eunicida;family:Dorvilleidae;genus:Ophryotrocha		
+Bryopsida	class	Plantae	accepted		phylum:Bryophyta		
+Distichiales	order	Plantae	accepted		phylum:Bryophyta;class:Bryopsida		
+Distichiaceae	family	Plantae	accepted		phylum:Bryophyta;class:Bryopsida;order:Distichiales		
+Distichium	genus	Plantae	accepted		phylum:Bryophyta;class:Bryopsida;order:Distichiales;family:Distichiaceae		
+Swartzia	genus	Plantae	synonym	Distichium	phylum:Bryophyta;class:Bryopsida;order:Distichiales;family:Distichiaceae		
+Magnoliopsida	class	Plantae	accepted		phylum:Tracheophyta		
+Caryophyllales	order	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida		
+Caryophyllaceae	family	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Caryophyllales		
+Spergularia	genus	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Caryophyllales;family:Caryophyllaceae		
+Stipularia	genus	Plantae	synonym	Spergularia	phylum:Tracheophyta;class:Magnoliopsida;order:Caryophyllales;family:Caryophyllaceae		
+Fabales	order	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida		
+Fabaceae	family	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Fabales		
+Abarema	genus	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Fabales;family:Fabaceae		
+Abarema cochliacarpos	species	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Fabales;family:Fabaceae;genus:Abarema		
+Swartzia	genus	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Fabales;family:Fabaceae		
+Swartzia simplex	species	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Fabales;family:Fabaceae;genus:Swartzia		
+Phaseolus	genus	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Fabales;family:Fabaceae		
+Polygalaceae	family	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Fabales		
+Polygala	genus	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Fabales;family:Polygalaceae		
+Polygala rosea	species	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Fabales;family:Polygalaceae;genus:Polygala		
+Polygala vulgaris	species	Plantae	synonym	Polygala rosea	phylum:Tracheophyta;class:Magnoliopsida;order:Fabales;family:Polygalaceae;genus:Polygala		
+Polygala vulgaris	species	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Fabales;family:Polygalaceae;genus:Polygala		
+Gentianales	order	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida		
+Apocynaceae	family	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Gentianales		
+Hoya	genus	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Gentianales;family:Apocynaceae		
+Hoya carnosa	species	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Gentianales;family:Apocynaceae;genus:Hoya		
+Leichhardtia	genus	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Gentianales;family:Apocynaceae		
+Leichhardtia australis	species	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Gentianales;family:Apocynaceae;genus:Leichhardtia		
+Marsdenia australis	species	Plantae	synonym	Leichhardtia australis	phylum:Tracheophyta;class:Magnoliopsida;order:Gentianales;family:Apocynaceae;genus:Leichhardtia		
+Marsdenia	genus	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Gentianales;family:Apocynaceae		
+Gentianaceae	family	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Gentianales		
+Gentiana	genus	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Gentianales;family:Gentianaceae		
+Gentiana panthaica	species	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Gentianales;family:Gentianaceae;genus:Gentiana		
+Gentiana epichysantha	species	Plantae	synonym	Gentiana panthaica	phylum:Tracheophyta;class:Magnoliopsida;order:Gentianales;family:Gentianaceae;genus:Gentiana		
+Malpighiales	order	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida		
+Phyllanthaceae	family	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Malpighiales		
+Dendrophyllanthus	genus	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Malpighiales;family:Phyllanthaceae		
+Leichhardtia	genus	Plantae	synonym	Dendrophyllanthus	phylum:Tracheophyta;class:Magnoliopsida;order:Malpighiales;family:Phyllanthaceae		
+Euphorbiaceae	family	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Malpighiales		
+Euphorbia	genus	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Malpighiales;family:Euphorbiaceae		
+Euphorbia peplis	species	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Malpighiales;family:Euphorbiaceae;genus:Euphorbia		
+Euphorbia peplus	species	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Malpighiales;family:Euphorbiaceae;genus:Euphorbia		
+Ranunculales	order	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida		
+Ranunculaceae	family	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Ranunculales		
+Thalictrum	genus	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Ranunculales;family:Ranunculaceae		
+Stipularia	genus	Plantae	synonym	Thalictrum	phylum:Tracheophyta;class:Magnoliopsida;order:Ranunculales;family:Ranunculaceae		
+Pulsatilla	genus	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Ranunculales;family:Ranunculaceae		
+Pulsatilla halleri	species	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Ranunculales;family:Ranunculaceae;genus:Pulsatilla		
+Anemone patens	species	Plantae	synonym	Pulsatilla halleri	phylum:Tracheophyta;class:Magnoliopsida;order:Ranunculales;family:Ranunculaceae;genus:Pulsatilla		
+Pulsatilla patens	species	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Ranunculales;family:Ranunculaceae;genus:Pulsatilla		
+Anemone patens	species	Plantae	synonym	Pulsatilla patens	phylum:Tracheophyta;class:Magnoliopsida;order:Ranunculales;family:Ranunculaceae;genus:Pulsatilla		
+Rosales	order	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida		
+Moraceae	family	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Rosales		
+Morus	genus	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Rosales;family:Moraceae		
+Sapindales	order	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida		
+Sapindaceae	family	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Sapindales		
+Acer	genus	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Sapindales;family:Sapindaceae		
+Acer campestre	species	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Sapindales;family:Sapindaceae;genus:Acer		
+Aesculus	genus	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Sapindales;family:Sapindaceae		
+Lamiales	order	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida		
+Lamiaceae	family	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Lamiales		
+Mentha	genus	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Lamiales;family:Lamiaceae		
+Mentha piperita	species	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Lamiales;family:Lamiaceae;genus:Mentha		
+Ericales	order	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida		
+Primulaceae	family	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Ericales		
+Lysimachia	genus	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Ericales;family:Primulaceae		
+Lysimachia arvensis	species	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Ericales;family:Primulaceae;genus:Lysimachia		
+Anagallis arvensis	species	Plantae	synonym	Lysimachia arvensis	phylum:Tracheophyta;class:Magnoliopsida;order:Ericales;family:Primulaceae;genus:Lysimachia		
+Ebenaceae	family	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Ericales		
+Diospyros	genus	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Ericales;family:Ebenaceae		
+Royena	genus	Plantae	ambiguous synonym	Diospyros	phylum:Tracheophyta;class:Magnoliopsida;order:Ericales;family:Ebenaceae		
+Polemoniaceae	family	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Ericales		
+Loeselia	genus	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Ericales;family:Polemoniaceae		
+Royena	genus	Plantae	ambiguous synonym	Loeselia	phylum:Tracheophyta;class:Magnoliopsida;order:Ericales;family:Polemoniaceae		
+Asterales	order	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida		
+Asteraceae	family	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Asterales		
+Pentanema	genus	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Asterales;family:Asteraceae		
+Pentanema squarrosum	species	Plantae	accepted		phylum:Tracheophyta;class:Magnoliopsida;order:Asterales;family:Asteraceae;genus:Pentanema		
+Inula conyzae	species	Plantae	synonym	Pentanema squarrosum	phylum:Tracheophyta;class:Magnoliopsida;order:Asterales;family:Asteraceae;genus:Pentanema		
+Pinopsida	class	Plantae	accepted		phylum:Tracheophyta		
+Cupressales	order	Plantae	accepted		phylum:Tracheophyta;class:Pinopsida		
+Cupressaceae	family	Plantae	accepted		phylum:Tracheophyta;class:Pinopsida;order:Cupressales		
+Callitris	genus	Plantae	accepted		phylum:Tracheophyta;class:Pinopsida;order:Cupressales;family:Cupressaceae		
+Leichhardtia	genus	Plantae	synonym	Callitris	phylum:Tracheophyta;class:Pinopsida;order:Cupressales;family:Cupressaceae		
+Polypodiopsida	class	Plantae	accepted		phylum:Tracheophyta		
+Polypodiales	order	Plantae	accepted		phylum:Tracheophyta;class:Polypodiopsida		
+Dennstaedtiaceae	family	Plantae	accepted		phylum:Tracheophyta;class:Polypodiopsida;order:Polypodiales		
+Pteridium	genus	Plantae	accepted		phylum:Tracheophyta;class:Polypodiopsida;order:Polypodiales;family:Dennstaedtiaceae		
+Liliopsida	class	Plantae	accepted		phylum:Tracheophyta		
+Poales	order	Plantae	accepted		phylum:Tracheophyta;class:Liliopsida		
+Poaceae	family	Plantae	accepted		phylum:Tracheophyta;class:Liliopsida;order:Poales		
+Triticosecale	genus	Plantae	accepted		phylum:Tracheophyta;class:Liliopsida;order:Poales;family:Poaceae		
+Florideophyceae	class	Plantae	accepted		phylum:Rhodophyta		
+Ceramiales	order	Plantae	accepted		phylum:Rhodophyta;class:Florideophyceae		
+Delesseriaceae	family	Plantae	accepted		phylum:Rhodophyta;class:Florideophyceae;order:Ceramiales		
+Pteridium	genus	Plantae	accepted		phylum:Rhodophyta;class:Florideophyceae;order:Ceramiales;family:Delesseriaceae		
+Chlorophyceae	class	Plantae	accepted		phylum:Chlorophyta		
+Receptaculitales	order	Plantae	accepted		phylum:Chlorophyta;class:Chlorophyceae		true
+Receptaculitaceae	family	Plantae	accepted		phylum:Chlorophyta;class:Chlorophyceae;order:Receptaculitales		true
+Phaseolus	genus	Plantae	accepted		phylum:Chlorophyta;class:Chlorophyceae;order:Receptaculitales;family:Receptaculitaceae		true
+Mamiellophyceae	class	Plantae	accepted		phylum:Chlorophyta		
+Mamiellales	order	Plantae	accepted		phylum:Chlorophyta;class:Mamiellophyceae		
+Bathycoccaceae	family	Plantae	accepted		phylum:Chlorophyta;class:Mamiellophyceae;order:Mamiellales		
+Ostreococcus	genus	Plantae	accepted		phylum:Chlorophyta;class:Mamiellophyceae;order:Mamiellales;family:Bathycoccaceae		
+Agaricomycetes	class	Fungi	accepted		phylum:Basidiomycota		
+Russulales	order	Fungi	accepted		phylum:Basidiomycota;class:Agaricomycetes		
+Russulaceae	family	Fungi	accepted		phylum:Basidiomycota;class:Agaricomycetes;order:Russulales		
+Russula	genus	Fungi	accepted		phylum:Basidiomycota;class:Agaricomycetes;order:Russulales;family:Russulaceae		
+Russula azurea	species	Fungi	accepted		phylum:Basidiomycota;class:Agaricomycetes;order:Russulales;family:Russulaceae;genus:Russula		
+Russula alutacea	species	Fungi	accepted		phylum:Basidiomycota;class:Agaricomycetes;order:Russulales;family:Russulaceae;genus:Russula		
+Russula olivascens	species	Fungi	synonym	Russula alutacea	phylum:Basidiomycota;class:Agaricomycetes;order:Russulales;family:Russulaceae;genus:Russula		
+Russula brevipes	species	Fungi	accepted		phylum:Basidiomycota;class:Agaricomycetes;order:Russulales;family:Russulaceae;genus:Russula		
+Lactarius	genus	Fungi	accepted		phylum:Basidiomycota;class:Agaricomycetes;order:Russulales;family:Russulaceae		
+Dothideomycetes	class	Fungi	accepted		phylum:Ascomycota		
+Mycosphaerellales	order	Fungi	accepted		phylum:Ascomycota;class:Dothideomycetes		
+Mycosphaerellaceae	family	Fungi	accepted		phylum:Ascomycota;class:Dothideomycetes;order:Mycosphaerellales		
+Asperisporium	genus	Fungi	accepted		phylum:Ascomycota;class:Dothideomycetes;order:Mycosphaerellales;family:Mycosphaerellaceae		
+Asperisporium caricae	species	Fungi	accepted		phylum:Ascomycota;class:Dothideomycetes;order:Mycosphaerellales;family:Mycosphaerellaceae;genus:Asperisporium		
+Cercospora caricae	species	Fungi	synonym	Asperisporium caricae	phylum:Ascomycota;class:Dothideomycetes;order:Mycosphaerellales;family:Mycosphaerellaceae;genus:Asperisporium		
+Cercospora	genus	Fungi	accepted		phylum:Ascomycota;class:Dothideomycetes;order:Mycosphaerellales;family:Mycosphaerellaceae		
+Neoramulariopsis	genus	Fungi	accepted		phylum:Ascomycota;class:Dothideomycetes;order:Mycosphaerellales;family:Mycosphaerellaceae		
+Neoramulariopsis unguis-cati	species	Fungi	accepted		phylum:Ascomycota;class:Dothideomycetes;order:Mycosphaerellales;family:Mycosphaerellaceae;genus:Neoramulariopsis		
+Leotiomycetes	class	Fungi	accepted		phylum:Ascomycota		
+Helotiales	order	Fungi	accepted		phylum:Ascomycota;class:Leotiomycetes		
+Pezizellaceae	family	Fungi	accepted		phylum:Ascomycota;class:Leotiomycetes;order:Helotiales		
+Micropeziza	genus	Fungi	accepted		phylum:Ascomycota;class:Leotiomycetes;order:Helotiales;family:Pezizellaceae		
+Micropeziza cornea	species	Fungi	accepted		phylum:Ascomycota;class:Leotiomycetes;order:Helotiales;family:Pezizellaceae;genus:Micropeziza		
+Pyrenopeziza poae	species	Fungi	synonym	Micropeziza cornea	phylum:Ascomycota;class:Leotiomycetes;order:Helotiales;family:Pezizellaceae;genus:Micropeziza		
+Pyrenopeziza poae	species	Fungi	synonym	Micropeziza cornea	phylum:Ascomycota;class:Leotiomycetes;order:Helotiales;family:Pezizellaceae;genus:Micropeziza		
+Peronosporea	class	Chromista	accepted		phylum:Oomycota		
+Peronosporales	order	Chromista	accepted		phylum:Oomycota;class:Peronosporea		
+Peronosporaceae	family	Chromista	accepted		phylum:Oomycota;class:Peronosporea;order:Peronosporales		
+Phytophthora	genus	Chromista	accepted		phylum:Oomycota;class:Peronosporea;order:Peronosporales;family:Peronosporaceae		
+Tubulinea	class	Protozoa	accepted		phylum:Amoebozoa		
+Euamoebida	order	Protozoa	accepted		phylum:Amoebozoa;class:Tubulinea		
+Amoebidae	family	Protozoa	accepted		phylum:Amoebozoa;class:Tubulinea;order:Euamoebida		
+Amoeba	genus	Protozoa	accepted		phylum:Amoebozoa;class:Tubulinea;order:Euamoebida;family:Amoebidae		
