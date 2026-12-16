@@ -1069,7 +1069,7 @@ The earth sciences folder contain subfolders for different data formats encounte
       - 'ont_Col-0_tets_data_Chr1_5mb_7mb.bam': basecalled, unaligned ONT reads from Chromosome 1:5mb-7mb region for Arabidopsis thaliana.
       - 'trimmed_ont_Col-0_tets_data_Chr1_5mb_7mb.bam': basecalled, unaligned and trimmed ONT reads from Chromosome 1:5mb-7mb region for Arabidopsis thaliana.
       - 'chr2_tas.fasta': 60.5 kb of TAIR10 chromosome 2 around TAS1C (AT2G39675) and TAS2 (AT2G39681), cut from the nanoPARE test genome
-      - 'chr2_tas.fasta.fai': index of 'chr2_tas.fasta', generated with samtools faidx
+      - 'chr2_tas.fasta.fai': index of 'chr2_tas.fasta', generated with `samtools faidx`
       - 'chr2_tas.gene_regions.bed': exons plus 100 nt flanks of the genes in 'chr2_tas.fasta', merged per gene and strand
     - illumina
       - bam
