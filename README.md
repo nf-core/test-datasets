@@ -1282,6 +1282,9 @@ All datasets below are the example datasets bundled with the [MetaProViz](https:
   - 'resolvetaxonomy_embedded.fasta': two sequences with taxonomy embedded directly in the header, for custom/resolvetaxonomy tests.
   - 'resolvetaxonomy_partial.fasta': one sequence with taxonomy embedded in the header and one without, for custom/resolvetaxonomy tests.
   - 'taxonomytree_test.fasta': six synthetic 61bp DNA sequences with real phylogenetic signal (three shared-mutation pairs), matching taxonomytree_test.tax's sequence ids, for taxonomy2phylogeny subworkflow tests.
+  - 'isosel_example.fst': 59 unaligned protein isoform sequences of one vertebrate gene family (41 species, Ensembl ids, headers `>protein_id|species`), for isosel tests. Taken from <https://gitlab.in2p3.fr/guy.perriere/isosel/-/tree/main/data>
+  - 'isosel_example.aln': multiple sequence alignment (aligned FASTA) of the sequences in isosel_example.fst, for isosel tests. Taken from <https://gitlab.in2p3.fr/guy.perriere/isosel/-/tree/main/data>
+  - 'isosel_example_transcript.txt': tab-separated table (26 rows) mapping protein headers from isosel_example.fst to their Ensembl gene ids, for isosel tests. Taken from <https://gitlab.in2p3.fr/guy.perriere/isosel/-/tree/main/data>
 - fastq
   - 'rrna_reads_1.fastq.gz': Synthetic 5.8S rRNA paired-end reads (R1), 10 reads from rfam-5.8s-database-id98 for testing rRNA removal tools
   - 'rrna_reads_2.fastq.gz': Synthetic 5.8S rRNA paired-end reads (R2), matching R1 file
