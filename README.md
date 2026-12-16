@@ -1068,11 +1068,20 @@ The earth sciences folder contain subfolders for different data formats encounte
     - genome
       - 'ont_Col-0_tets_data_Chr1_5mb_7mb.bam': basecalled, unaligned ONT reads from Chromosome 1:5mb-7mb region for Arabidopsis thaliana.
       - 'trimmed_ont_Col-0_tets_data_Chr1_5mb_7mb.bam': basecalled, unaligned and trimmed ONT reads from Chromosome 1:5mb-7mb region for Arabidopsis thaliana.
+      - 'chr2_tas.fasta': 60.5 kb of TAIR10 chromosome 2 around TAS1C (AT2G39675) and TAS2 (AT2G39681), cut from the nanoPARE test genome
+      - 'chr2_tas.fasta.fai': index of 'chr2_tas.fasta', generated with `samtools faidx`
+      - 'chr2_tas.gene_regions.bed': exons plus 100 nt flanks of the genes in 'chr2_tas.fasta', merged per gene and strand
+    - illumina
+      - bam
+        - 'nanopare_5p.bam': nanoPARE 5' end library (flower, replicate 2), aligned to 'chr2_tas.fasta' with STAR, unsorted; subset of the published reads (GEO GSE112869), from the nanoPARE test set
+        - 'nanopare_body.bam': matching full-length (BODY) library, processed the same way
     - plastid
       - 'ddAraThal4.HiFi.reads.fasta': test dataset for plastid reads for Arabidopsis thaliana
     - srna
       - 'small_rnas.fasta': 4 Arabidopsis thaliana small RNAs (miR414, TAS3B-5'D9[-], miR156f-5p, miR173-5p; from nanoPARE's EndCut small-RNA list), for sRNA target prediction (gstar)
       - 'transcripts.fasta': 5 TAIR10 chromosome 2 transcripts, including the miR173-5p targets TAS1C (AT2G39675.1) and TAS2 (AT2G39681.1), for sRNA target prediction (gstar)
+      - 'cleavage_sites.{real,shuffled}.w{20,50}.tsv': 5' end signal at small RNA target sites predicted with gstar on transcripts of 'chr2_tas.fasta', for real and shuffled small RNAs, with 20 and 50 nt flanks (degrseq)
+      - 'cleavage_sites.srna_table.tsv': name, class and family of the small RNAs in 'cleavage_sites.real.*.tsv' (degrseq)
   - saccharomyces_cerevisiae
     - samplesheet.csv: sample sheet as used by the nf-core/rnaseq test profile
     - kallisto_results.tar.gz: archive of the kallisto results folder taken from a run of nf-core/rnaseq (a53a004) with the test profile and '--pseudo_aligner kallisto' set,
