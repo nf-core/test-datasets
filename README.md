@@ -1068,6 +1068,14 @@ The earth sciences folder contain subfolders for different data formats encounte
     - genome
       - 'ont_Col-0_tets_data_Chr1_5mb_7mb.bam': basecalled, unaligned ONT reads from Chromosome 1:5mb-7mb region for Arabidopsis thaliana.
       - 'trimmed_ont_Col-0_tets_data_Chr1_5mb_7mb.bam': basecalled, unaligned and trimmed ONT reads from Chromosome 1:5mb-7mb region for Arabidopsis thaliana.
+    - nanopare
+      - 'genome.fasta': 60.5 kb of TAIR10 chromosome 2 around TAS1C (AT2G39675) and TAS2 (AT2G39681), cut from the nanoPARE test genome
+      - 'genome.fasta.fai': FASTA index generated with samtools faidx
+      - '5p.bam': STAR alignments (unsorted) of a nanoPARE 5P library, flower replicate 2; subset of the nanoPARE test reads
+      - 'body.bam': STAR alignments (unsorted) of the matching BODY (full-length) library
+      - 'gene_regions.bed': exons plus 100 nt flanks, merged per gene and strand
+      - 'cleavage_sites.{real,shuffled}.w{20,50}.tsv': read signal at sRNA target sites predicted with gstar, for real and shuffled small RNAs, with 20 and 50 nt flanks
+      - 'srna_table.tsv': name, class and family of the small RNAs in the cleavage site tables
     - plastid
       - 'ddAraThal4.HiFi.reads.fasta': test dataset for plastid reads for Arabidopsis thaliana
     - srna
