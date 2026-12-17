@@ -36,6 +36,8 @@ git fetch
 
 `testdata/blastdb/mammals_taxid_map.txt`: two-column, space-separated mapping `accession.version taxid` for every sequence in `mammals_db.fasta`, for use with `makeblastdb -taxid_map`.
 
+`testdata/blastdb/mammals_taxid_names.tsv`: two-column, tab-separated mapping `taxid scientific name` for the 15 taxids of `mammals_taxid_map.txt`, for use with `--blastdb_taxnames`. It lets the pipeline name species without downloading NCBI's BLAST `taxdb`. The names are the NCBI Taxonomy scientific names, retrieved with E-utilities (`esummary.fcgi?db=taxonomy`) on 2026-12-18. Two are subspecies, as in the species tree codes: `Gorilla gorilla gorilla` (9595, `GORGOG`) and `Canis lupus familiaris` (9615, `CANLUF`).
+
 `testdata/blastquery/TSTG1_nt.fasta`, `testdata/blastquery/TSTG2_nt.fasta`: CDS (nucleotide) of human TSTG1 and TSTG2 respectively. Queries for `blastn`.
 
 `testdata/blastquery/TSTG1_aa.fasta`, `testdata/blastquery/TSTG2_aa.fasta`: translated CDS (protein) of human TSTG1 and TSTG2 respectively. Queries for `tblastn`.
