@@ -918,6 +918,7 @@ The earth sciences folder contain subfolders for different data formats encounte
   - gene_set_analysis:
     - mh.all.v2022.1.Mm.symbols.gmt hallmark gene sets, downloaded from [MSigDB](https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2022.1.Mm/mh.all.v2022.1.Mm.symbols.gmt) 5/1/2023
     - Mouse_Ensembl_Gene_ID_MSigDB.v2022.1.Mm.chip Ensembl ID to gene symbol mapping in Broad's 'chip' format, suitable for passing to GSEA when using matrices keyed by Ensembl Gene ID. Downloaded from [MSigDB](https://data.broadinstitute.org/gsea-msigdb/msigdb/annotations/mouse/Mouse_Ensembl_Gene_ID_MSigDB.v2022.1.Mm.chip) 5/1/2023
+    - treatment_mCherry_hND6_.deseq2.log2FoldChange.rnk rank file (Ensembl ID and log2 fold change) for preranked GSEA, derived from rnaseq_expression/treatment_mCherry_hND6_.deseq2.results.tsv
     - shinyngs/: synthetic GSEA-report enrichment tables for the shinyngs/app module `--enrichment_*` test
       - treatment_mCherry_hND6_.mh.all.v2022.1.Mm.symbols.gsea_report_for_hND6.tsv
       - treatment_mCherry_hND6_.mh.all.v2022.1.Mm.symbols.gsea_report_for_mCherry.tsv
