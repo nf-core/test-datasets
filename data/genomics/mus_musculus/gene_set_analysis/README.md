@@ -14,6 +14,10 @@ nextflow run nf-core/differentialabundance -r  9a84f4bf1e581425c0fcb7edcec772998
 
 - `Mus_musculus.anno.feature_metadata.chip` was extracted from the channel `TABULAR_TO_GSEA_CHIP.out.chip`.
 
+## Preranked GSEA
+
+- `treatment_mCherry_hND6_.deseq2.log2FoldChange.rnk` is a rank file (two tab-separated columns, feature ID and score, no header) for use with GSEA in preranked mode. It holds the `gene_id` and `log2FoldChange` columns of `../rnaseq_expression/treatment_mCherry_hND6_.deseq2.results.tsv` (982 genes, Ensembl IDs), as produced by the `custom/tabulartogsearnk` module. The IDs are Ensembl IDs, so it needs `Mus_musculus.anno.feature_metadata.chip` to map them to the symbols in the gene set files.
+
 ## MSigDB gene sets
 
 - `mh.all.v2022.1.Mm.symbols.gmt` is the mouse MSigDB Hallmark collection, gene-symbol-keyed, from the versioned `2022.1.Mm` release.
