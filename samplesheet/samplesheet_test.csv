@@ -1,0 +1,2 @@
+sample,bam,bai,assembly
+KPNEU_TEST,https://raw.githubusercontent.com/nf-core/test-datasets/lrmetaepigenomics/testdata/kpneu_contig1.mod.bam,https://raw.githubusercontent.com/nf-core/test-datasets/lrmetaepigenomics/testdata/kpneu_contig1.mod.bam.bai,https://raw.githubusercontent.com/nf-core/test-datasets/lrmetaepigenomics/testdata/kpneu_contig1.fasta
