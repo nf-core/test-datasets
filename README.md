@@ -61,6 +61,7 @@ This branch contains test data for the [nf-core/airrflow](https://github.com/nf-
 
 - `database-cache` contains the IMGT and Igblast db human and mouse database caches for running the pipeline tests.
 - `database-cache/airrc-imgt` contains the AIRR-C (IG locus) and IMGT (TR locus and IGKC, IGLC) germline reference cache for running the pipeline tests.
+- `database-cache/imgtdb_base_human.zip` is the IMGT human germline reference (no mouse), used to test building the IgBLAST database from a single-species `--reference_fasta`.
 
 
 ### Reveal test data
