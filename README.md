@@ -1084,6 +1084,10 @@ The earth sciences folder contain subfolders for different data formats encounte
       - 'transcripts.fasta': 5 TAIR10 chromosome 2 transcripts, including the miR173-5p targets TAS1C (AT2G39675.1) and TAS2 (AT2G39681.1), for sRNA target prediction (gstar)
       - 'cleavage_sites.{real,shuffled}.w{20,50}.tsv': 5' end signal at small RNA target sites predicted with gstar on transcripts of 'chr2_tas.fasta', for real and shuffled small RNAs, with 20 and 50 nt flanks (degrseq)
       - 'cleavage_sites.srna_table.tsv': name, class and family of the small RNAs in 'cleavage_sites.real.*.tsv' (degrseq)
+      - 'cleavage_sites.shuffled.w{20,50}.tsv.gz': gzip copies of 'cleavage_sites.shuffled.w{20,50}.tsv', for compressed input (degrseq)
+      - 'cleavage_sites.precursors.tsv': precursor gene of each small RNA in 'cleavage_sites.srna_table.tsv' (miRBase 21, TAIR10) (degrseq)
+      - 'cleavage_sites.validated_targets.tsv': 5' RACE-validated miR173 targets (TAS1A, TAS1B, TAS1C, TAS2; Allen et al. 2005) (degrseq)
+      - 'cleavage_sites.gene_aliases.tsv': TAIR gene symbols of the target genes in 'cleavage_sites.real.*.tsv' (degrseq)
   - saccharomyces_cerevisiae
     - samplesheet.csv: sample sheet as used by the nf-core/rnaseq test profile
     - kallisto_results.tar.gz: archive of the kallisto results folder taken from a run of nf-core/rnaseq (a53a004) with the test profile and '--pseudo_aligner kallisto' set,
