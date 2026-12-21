@@ -1,0 +1,4 @@
+ID,R1,R2,LongFastQ,Fast5,GenomeSize
+A1403KPN_15k,https://github.com/nf-core/test-datasets/raw/bacass/A1403KPN_R1.fastq.gz,https://github.com/nf-core/test-datasets/raw/bacass/A1403KPN_R2.fastq.gz,https://github.com/nf-core/test-datasets/raw/bacass/nanopore/subset15000.fq.gz,NA,2.8m
+A1403KPN_single,https://github.com/nf-core/test-datasets/raw/bacass/A1403KPN_R1.fastq.gz,NA,https://github.com/nf-core/test-datasets/raw/bacass/nanopore/subset2000.fq.gz,NA,2.8m
+A1403KPN_long_only,NA,NA,https://github.com/nf-core/test-datasets/raw/bacass/nanopore/subset2000.fq.gz,NA,2.8m
