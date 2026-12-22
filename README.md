@@ -1314,6 +1314,9 @@ All datasets below are the example datasets bundled with the [MetaProViz](https:
   - mammals_codon_msa_small.fasta: in frame codon alignment of a very short protein (5 sequences, 10 codons)
   - mammals_codon_msa_small.nwk: phylogenetic tree for mammals_codon_msa_small.fasta
   - mammals_codon_msa_recombinant.fasta: artificial recombinant made from mammals_codon_msa.fasta, for testing recombination detection (no tree). Sites 151-330 of 8 species (Human, Chimp, Baboon, Mouse, Rat, Cow, Pig, Horse); in the second half (sites 91-180), the Human and Mouse sequences are swapped, and so are the Chimp and Rat sequences. HyPhy 2.5.104 GARD (`ENV=TOLERATE_NUMERICAL_ERRORS=1`) finds one breakpoint, at site 92.
+- hyphy
+  - Source: test data of [DRHIP](https://github.com/veg/drhip) v0.1.5 (MIT licence), copied unchanged from `tests/data/hyphy-comparisons/CONTRASTFEL/pretend_DENV1_ref.part_NC_001477.1__capsid_protein_C__95-394_DENV1.CONTRASTFEL.json`.
+  - denv1_capsid_CONTRASTFEL.json: HyPhy Contrast-FEL (v0.6) result for the capsid protein C gene of dengue virus 1 (21 public GenBank sequences, 100 codons), comparing `Foreground` and `Reference` branches against the background. Used to test the comparison outputs of the `drhip` module.
 - newick
   - gene_tree.nwk: phylogenetic gene tree of 6 generated species with duplication events.
   - species_tree.nwk: cladogram of 6 generated species.
