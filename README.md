@@ -1278,6 +1278,9 @@ All datasets below are the example datasets bundled with the [MetaProViz](https:
 
 ### generic
 
+- treemix
+  - `test.treemix.gz`: allele counts for five populations across 2,000 SNP rows, documented in [data/generic/treemix/README.md](data/generic/treemix/README.md).
+  - `second.treemix.gz`: a duplicate count file with a distinct name for input validation tests.
 - config
   - agat_config.yaml: AGAT config file for v1.4.0 taken from <https://raw.githubusercontent.com/NBISweden/AGAT/v1.4.0/share/agat_config.yaml>
   - bppml.bpp: parameters file to run model M0/YN98 with bppml from bppsuite.
@@ -1318,6 +1321,7 @@ All datasets below are the example datasets bundled with the [MetaProViz](https:
   - Source: test data of [DRHIP](https://github.com/veg/drhip) v0.1.5 (MIT licence), copied unchanged from `tests/data/hyphy-comparisons/CONTRASTFEL/pretend_DENV1_ref.part_NC_001477.1__capsid_protein_C__95-394_DENV1.CONTRASTFEL.json`.
   - denv1_capsid_CONTRASTFEL.json: HyPhy Contrast-FEL (v0.6) result for the capsid protein C gene of dengue virus 1 (21 public GenBank sequences, 100 codons), comparing `Foreground` and `Reference` branches against the background. Used to test the comparison outputs of the `drhip` module.
 - newick
+  - treemix_starting.nwk: starting tree for the five population labels in the TreeMix allele-count fixtures.
   - gene_tree.nwk: phylogenetic gene tree of 6 generated species with duplication events.
   - species_tree.nwk: cladogram of 6 generated species.
 - notebooks
