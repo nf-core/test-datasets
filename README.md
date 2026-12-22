@@ -52,6 +52,14 @@ Pipeline v3.0.0 changed the samplesheet columns to `id,fasta,existing_hmms,exist
 
 The three v3 archives contain the same families, and their base file names match each other and the `NAME` field of each HMM.
 
+### v3.1 test data (pipeline v3.1.0 onwards)
+
+In the files above, a sequence that is a slice of a protein is named `<protein>_<start>_<end>`, which the pipeline reads as a whole protein. `samplesheets/v3.1/` and `test_data/v3.1/` hold the same data with these names as `<protein>/<start>-<end>`; sequences, record order and base file names are unchanged. A second range is folded into the first (`4529851305_271_377/1-104` is now `4529851305/271-374`). The older files stay as they are, for earlier pipeline releases and the nf-core/modules tests.
+
+* **samplesheets/v3.1/**: The same samples as in `samplesheets/v3/`, with the renamed files.
+* **test_data/v3.1/**: Renamed copies of the files that hold sequence names, under the same relative paths. Files without sequence names (HMMs, `similarities.csv`, `redundant_fam_ids.txt`) have no copy here: use the existing ones, e.g. `v3/existing_hmms.tar.gz`.
+* **v3.1/existing_full_msas.tar.gz**: Here the full MSA of `existing_fam_zero_hits` is a Stockholm file (`.sto`) with the first 48 columns of the v3 alignment. An update also searches the members of the given full MSAs; these fragments cover too little of the family's HMM to be recruited, so the family passes through the update with a Stockholm full MSA.
+
 ## Support
 
 For further information or help, don't hesitate to get in touch on our [Slack organisation](https://nf-co.re/join/slack) (a tool for instant messaging).
