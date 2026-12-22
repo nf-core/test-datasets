@@ -449,6 +449,7 @@ The earth sciences folder contain subfolders for different data formats encounte
     - genome_motifs.txt: TF motifs used for cellranger-atac
     - genome.NC_012920_1.gb: Contains mtDNA reference genome in Genbank format
     - human_mt_rCRS.fasta: Reference fasta for mitochondrial genome based on Cambridge Reference Sequence
+    - vgan/hcfiles.tar.gz: HaploCart database for vgan (1.0 MB). It is the full database from the [vgan README](https://github.com/grenaud/vgan#database-files) (88 MB) with the haplotype walks removed from `graph.og` (the same 11821 nodes, 16245 edges and 5179 haplogroup path names, one step each; HaploCart reads only the node sequences and the number of paths) and with `k31_w11.min` and `k17_w18.min` left empty (vg giraffe ignores them and builds its minimizer and zipcode index from `graph.giraffe.gbz`). HaploCart (vgan 4.0.2 and 4.1.0) gives byte-identical results with it and with the full database. Used by the vgan/haplocart module tests.
     - transcriptome.fasta: Reference transcriptome based on `genome.fasta`
     - genome.bed12: BED12 gene model file derived from `genome.gtf` via GTF-to-BED12 conversion. Used for RSeQC and other tools requiring BED12 format gene models for chr22.
     - gff3: Encode GFF3 file downsampled based on reference position
@@ -613,6 +614,7 @@ The earth sciences folder contain subfolders for different data formats encounte
       - V_primer.fasta: FASTA file containing V primer sequences.
       - test_airrseq_{R1,R2}_consensus-pass_pair-pass.fastq.gz: consensus sequences generated after consensus building and read pairing using BuildConsensus and PairSeq.
       - rCRS_simulated_test.fq.gz: Synthetic raw mitochondrial reads from the rCRS mitochondrial reference genome for use in testing HaploCart.
+      - vgan_Q1\_{1,2}.fq.gz: 200 synthetic 2x100 bp read pairs (fragment length 250 ± 30 bp, 0.2 % substitutions, seed 42) simulated from the haplogroup Q1 haplotype of the HaploCart graph (`vgan/hcfiles.tar.gz`); HaploCart assigns Q1. Used by the vgan/haplocart module tests.
       - test_quality_mismatch.fastq: (test of FASTQ format compliance) 2nd read has len(sequence) != len(quality)
       - test_truncated_clean.fastq: (test of FASTQ format compliance) 3rd read is truncated right after the sequence (from [Bio Data Zoo](https://github.com/omgenomics/bio-data-zoo) test-dataset ([License](https://github.com/omgenomics/bio-data-zoo/blob/main/LICENSE)))
       - test_truncated_halfway.fastq: (test of FASTQ format compliance) 2nd read is truncatd half-way through the sequence (from [Bio Data Zoo](https://github.com/omgenomics/bio-data-zoo) test-dataset ([License](https://github.com/omgenomics/bio-data-zoo/blob/main/LICENSE)))
