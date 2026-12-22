@@ -1307,12 +1307,13 @@ All datasets below are the example datasets bundled with the [MetaProViz](https:
   - clair3_hifi.tar.gz: gzipped tar folder containing TensorFlow models needed to run clair3 on Hifi data
   - clair3_v2.hifi.tar.gz: gzipped tar folder containing PyTorch models needed to run clair3 V2 on Hifi data
 - msa_tree_pairs
+  - Sources: the 10-species alignment is the CD2 example dataset from HyPhy (`tests/hbltests/libv3/data/CD2.nex` in <https://github.com/veg/hyphy>, MIT-style licence). The 5-sequence alignment is the synthetic `small.nex` test alignment from <https://github.com/veg/datamonkey3> (`static/test-data/small.nex`). mammals_aa_msa.fasta is a translation of mammals_codon_msa.fasta. The trees are not the trees distributed with these alignments; how they were made was not recorded.
   - mammals_codon_msa.fasta: in frame codon alignment of a short protein (187 codons) in 10 mammalian species
   - mammals_aa_msa.fasta: protein alignment of a short protein (187 aa) in 10 mammalian species
   - mammals_codon_tree.nwk: phylogenetic tree for mammals_codon/aa_msa.fasta
   - mammals_codon_msa_small.fasta: in frame codon alignment of a very short protein (5 sequences, 10 codons)
-  - mammals_aa_msa_small.fasta: protein alignment of a very short protein (5 sequences, 10 aa)
-  - mammals_codon_tree_small.nwk: phylogenetic tree for mammals_codon/aa_msa_small.fasta
+  - mammals_codon_msa_small.nwk: phylogenetic tree for mammals_codon_msa_small.fasta
+  - mammals_codon_msa_recombinant.fasta: artificial recombinant made from mammals_codon_msa.fasta, for testing recombination detection (no tree). Sites 151-330 of 8 species (Human, Chimp, Baboon, Mouse, Rat, Cow, Pig, Horse); in the second half (sites 91-180), the Human and Mouse sequences are swapped, and so are the Chimp and Rat sequences. HyPhy 2.5.104 GARD (`ENV=TOLERATE_NUMERICAL_ERRORS=1`) finds one breakpoint, at site 92.
 - newick
   - gene_tree.nwk: phylogenetic gene tree of 6 generated species with duplication events.
   - species_tree.nwk: cladogram of 6 generated species.
