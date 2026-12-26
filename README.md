@@ -1221,6 +1221,8 @@ The earth sciences folder contain subfolders for different data formats encounte
 - proteinfamilies
   - mgnify_proteins.faa: An amino acid fasta file subset of metagenomics derived sequences predicted through the `MGnify` assemply analysis pipeline. The original superset can be found in the relevant [FTP](https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/current_release/) server. The file contains 204 sequences, a size that allows family generation algorithms to execute fast, and also generate enough families to test.
   - mgnify_proteins_trimmed_clustering.tsv: Initial clustering of `mgnifams_input.faa` sequences based on MMSeqs2 `linclust` algorithm, with many singletons trimmed off for lowering file size.
+  - mgnify_proteins_slices.faa: The sequences of `mgnify_proteins.faa`, with the 139 that are slices of a protein named `<protein>/<start>-<end>` instead of `<protein>_<start>_<end>`, as `mgnifam` >=5.0.0 expects.
+  - mgnify_proteins_trimmed_clustering_slices.tsv: The clusters of `mgnify_proteins_trimmed_clustering.tsv` with the names of `mgnify_proteins_slices.faa`. The cluster of `209315830/277-400` is split in two, so that two families overlap and `mgnifam/computeclans` finds a clan.
 
 ### metabolomics
 
