@@ -141,3 +141,31 @@ test_data/eggnog/eggnog.taxa.tar.gz
 
 
 [^1]: From [stackoverflow](https://stackoverflow.com/a/60846265/11502856)
+
+### User-supplied ORF test data
+
+Added for the pipeline tests of `--user_orfs` and `--user_orfs_gff`/`--user_orfs_faa` in nf-core/metatdenovo ([issue #662](https://github.com/nf-core/metatdenovo/issues/662)).
+The tests run with `--user_assembly`, so the ORFs must refer to the contigs of that assembly.
+
+`test_data/user_orfs/contigs.fa.gz` holds 24 contigs (422327 bp in all) of the MEGAHIT assembly of the `-profile test` reads (`samplesheet/samplesheet.csv`), headers unchanged (`k141_<n> flag=<f> multi=<m> len=<l>`).
+They are the 8 contigs with the most featureCounts reads from each of the three samples (SAMPLE1_PE, SAMPLE2_PE and SAMPLE3_PE_1), counted on the Prodigal ORFs of the whole assembly.
+Every sample therefore has reads on these contigs.
+
+The two ORF sets are gff and protein fasta pairs, gzipped:
+
+* `prodigal_single.gff.gz` and `prodigal_single.faa.gz` hold the 381 ORFs of Prodigal 2.6.3 run on those contigs with `-p single`, so they differ from the `-p meta` calls the pipeline makes on the same contigs.
+  The gff `ID=` is `prodigal_single_<contig>_<n>` and the fasta headers carry the same ID and nothing else.
+  The prefix keeps the IDs from clashing with the ORF IDs of the pipeline's own Prodigal run.
+* `subset.gff.gz` and `subset.faa.gz` hold the 130 ORFs of `prodigal_single` on the first 8 contigs (sorted by name), with `ID=subset_<contig>_<n>`.
+  They overlap `prodigal_single` exactly, so most loci on those contigs have three calls when the pipeline also runs Prodigal.
+
+`samplesheet/user_orfs.csv` is the `--user_orfs` sheet for both sets.
+
+```
+samplesheet/user_orfs.csv
+test_data/user_orfs/contigs.fa.gz
+test_data/user_orfs/prodigal_single.faa.gz
+test_data/user_orfs/prodigal_single.gff.gz
+test_data/user_orfs/subset.faa.gz
+test_data/user_orfs/subset.gff.gz
+```
