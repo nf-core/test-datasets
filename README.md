@@ -59,6 +59,16 @@ In the files above, a sequence that is a slice of a protein is named `<protein>_
 * **samplesheets/v3.1/**: The same samples as in `samplesheets/v3/`, with the renamed files.
 * **test_data/v3.1/**: Renamed copies of the files that hold sequence names, under the same relative paths. Files without sequence names (HMMs, `similarities.csv`, `redundant_fam_ids.txt`) have no copy here: use the existing ones, e.g. `v3/existing_hmms.tar.gz`.
 * **v3.1/existing_full_msas.tar.gz**: Here the full MSA of `existing_fam_zero_hits` is a Stockholm file (`.sto`) with the first 48 columns of the v3 alignment. An update also searches the members of the given full MSAs; these fragments cover too little of the family's HMM to be recruited, so the family passes through the update with a Stockholm full MSA.
+* **samplesheets/v3.1/samplesheet_full_merge.csv**: The two samples of `samplesheets/v3.1/samplesheet_full.csv` plus `curated_merge`, whose families get merged with the default merging parameters.
+* **v3.1/curated_families.faa**: An amino acid fasta file of 1,122 sequences: members of six curated families, some of which split into similar clusters that the pipeline merges again, and 500 Swiss-Prot proteins as background. One of the merges needs a `family_similarity_min_model_coverage` of about 0.8 and is lost at 0.9. The sequences are unchanged; the names are written with letters, digits, `_`, `.`, `-` and, for a region of a protein, `/<start>-<end>`.
+
+  | Source | Sequences | Families | Licence |
+  |---|---|---|---|
+  | [PANTHER](https://pantherdb.org) 20.0 | 490 | PTHR10300, PTHR13932, PTHR30371, PTHR43876 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([terms](https://pantherdb.org/tou.jsp)) |
+  | [Pfam](https://www.ebi.ac.uk/interpro/entry/pfam/) 37.2 seed alignments, gaps removed | 132 | PF02936, PF06226 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+  | [UniProtKB/Swiss-Prot](https://www.uniprot.org), downloaded in December 2026 | 500 | none | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+  UniProt asks to reproduce its statement with each copy: "We have chosen to apply the Creative Commons Attribution 4.0 International (CC BY 4.0) License (https://creativecommons.org/licenses/by/4.0/) to all copyrightable parts of our databases."
 
 ## Support
 
