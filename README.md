@@ -429,6 +429,8 @@ The earth sciences folder contain subfolders for different data formats encounte
     - tsv
       - functional_genomics.counts.tsv : functional genomics count table for CNV correction
       - library_functional_genomics.tsv : functional genomics library for CNV correction
+      - methylation_regions_small.tsv : GRCh38 region list for methall/regions, 18 regions in 19 rows (one region listed twice): 14 promoters, 1 kb upstream of the Ensembl 116 canonical TSS (Ensembl data: no restrictions), and 4 imprinted DMRs from Akbari et al. 2022, eLife 11:e77898, supplementary file 1 ([doi:10.7554/eLife.77898](https://doi.org/10.7554/eLife.77898), CC BY 4.0; region names changed).
+      - methylation_map_small.tsv : region map for 'methylation_regions_small.tsv' (HGNC symbol and ID from HGNC, CC0; region type `promoter` or `imprinted`), for methall/annotate.
     - genome_config.json: json config file for cellranger-atac or cellranger-arc
     - genome.ploidy_model.tar.gz: tar gzipped directory containing the ploidy model files
     - genome.ploidy_calls.tar.gz: tar gzipped directory containing the ploidy call files
@@ -761,6 +763,8 @@ The earth sciences folder contain subfolders for different data formats encounte
         - colo829.PAU61426.sup.chr22.subset.0.05.bam.bai: Index for colo829.PAU61426.sup.chr22.subset.0.05.bam
         - colo829bl.PAU59807.sup.chr22.subset.0.05.bam: Normal COLO829 ONT BAM, 5% downsample of the chr22 subset
         - colo829bl.PAU59807.sup.chr22.subset.0.05.bam.bai: Index for colo829bl.PAU59807.sup.chr22.subset
+    - bed
+      - HG00{2,3,4}\_modkit_dmr_hp1_vs_hp2.bed: modkit dmr pair (modkit 0.6.4, `--base C --header`) of haplotype 1 against haplotype 2 over 'genome/tsv/methylation_regions_small.tsv', from the GIAB HG002 trio ONT R10.4.1 data of the [GIAB 2025.01 release](https://epi2me.nanoporetech.com/giab-2025.01/) (Oxford Nanopore Technologies). Licence: CC BY-NC 4.0, the licence of the `ont-open-data` bucket ([AWS Open Data registry](https://registry.opendata.aws/ont-open-data/)). Derived 2026-12-29: per-region methylation summaries computed from haplotype pileups; no reads included.
   - pacbio:
 
     - bam:
@@ -803,6 +807,7 @@ The earth sciences folder contain subfolders for different data formats encounte
       - test_hifi.fastq.gz: Reads mapping to a randomly selected contig from the whole genome assembly by [Cheng et al., 2021](https://www.nature.com/articles/s41592-020-01056-5) of the child of the GIAB Ashkenazim trio [RM8392](https://www-s.nist.gov/srmors/view_detail.cfm?srm=8392). The reads were taken from [SRR10382244](https://www.ncbi.nlm.nih.gov/sra/?term=SRR10382244).
     - tsv:
       - methbat_background_profile_small.tsv: background profile for methbat, with two regions and three labels based on reads in 'NA037562_downsampled.pbmm2.repeats.phased.bam'.
+      - HG00{2,3,4}\_methbat_profile.tsv: methbat profile (MethBat 0.17.0) over 'genome/tsv/methylation_regions_small.tsv', from pb-CpG-tools 3.0.0 haplotype pileups of the GIAB HG002 trio PacBio HiFi Revio data ([GIAB FTP](https://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/), `PacBio_HiFi-Revio_20231031`). Source: National Institute of Standards and Technology (NIST); not subject to copyright in the US (17 U.S.C. 105), terms in the NIST Data Use Policy of the folder README. Derived 2026-12-29: per-region methylation summaries computed from haplotype pileups; no reads included.
     - txt:
       - filelist.txt: A TAMA merge filelist file. It's a 4 columns (bed file, cap status, merging order, id) file listing bed files to merge. The file listed are alz.ccs.fl.NEB_5p--NEB_Clontech_3p.flnc.clustered.singletons.merged.aligned_tc.bed alz.ccs.fl.NEB_5p--NEB_Clontech_3p.flnc.clustered.singletons.merged.aligned_tc.2.bed.
     - vcf:
