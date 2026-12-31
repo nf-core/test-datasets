@@ -431,6 +431,7 @@ The earth sciences folder contain subfolders for different data formats encounte
       - library_functional_genomics.tsv : functional genomics library for CNV correction
       - methylation_regions_small.tsv : GRCh38 region list for methall/regions, 18 regions in 19 rows (one region listed twice): 14 promoters, 1 kb upstream of the Ensembl 116 canonical TSS (Ensembl data: no restrictions), and 4 imprinted DMRs from Akbari et al. 2022, eLife 11:e77898, supplementary file 1 ([doi:10.7554/eLife.77898](https://doi.org/10.7554/eLife.77898), CC BY 4.0; region names changed).
       - methylation_map_small.tsv : region map for 'methylation_regions_small.tsv' (HGNC symbol and ID from HGNC, CC0; region type `promoter` or `imprinted`), for methall/annotate.
+      - methylation_regions_small_cpg_counts.tsv : CpGs per region of 'methylation_regions_small.tsv' in GRCh38 (`bedtools nuc -pattern CG -C`, bedtools 2.31.1; count in the last column), for methall/asm with modkit values.
     - genome_config.json: json config file for cellranger-atac or cellranger-arc
     - genome.ploidy_model.tar.gz: tar gzipped directory containing the ploidy model files
     - genome.ploidy_calls.tar.gz: tar gzipped directory containing the ploidy call files
@@ -462,6 +463,7 @@ The earth sciences folder contain subfolders for different data formats encounte
     - genome.intervals2_multi.bed: Second interval from `multi_intervals.bed` (chr22:20000-40001), used for scatter-gather testing
     - genome_extra_contig.multi_intervals.bed: Intervals for `genome_extra_contig.fasta` (chr22:1-15000 and chrExtra:1-2000), used for scatter-gather testing with an interval that yields no records
     - blacklist_intervals.bed: Contains the intervals of problematic regions of the genome
+    - GRCh38_par.bed: Pseudoautosomal regions of chrX and chrY in GRCh38 (definition of the Genome Reference Consortium)
     - annotated_intervals.tsv: Contains the intervals of the genome (annotated with gc-content) excluding problematic regions
     - filtered_intervals.interval_list: Contains the intervals of the genome that contain at least one read hit
     - ploidy_priors.tsv: Contains contig ploidy priors for gatk4's DetermineGermlineContigPloidy
@@ -815,6 +817,9 @@ The earth sciences folder contain subfolders for different data formats encounte
       - NA03697B2_downsampled.pbmm2.repeats.vcf.gz: Index for NA03697B2_downsampled.pbmm2.repeats.vcf.gz
       - FAM_snvs_annotated_ranked.vcf.gz: VCF file from HG002, only with ch16 generated from deepvariant and GLnexus
       - FAM.ped: ped file associated with HG002
+      - HG002_HG003_HG004_snvs_phased.vcf.gz: SNVs and indels of the GIAB HG002 trio PacBio HiFi Revio data ([GIAB FTP](https://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/), `PacBio_HiFi-Revio_20231031`), GRCh38, phased with longphase and annotated with VEP: records within 50 kb of the regions in 'genome/tsv/methylation_regions_small.tsv', plus the ends of the phase blocks overlapping them. Source: National Institute of Standards and Technology (NIST); not subject to copyright in the US (17 U.S.C. 105), terms in the NIST Data Use Policy of the folder README. Derived 2026-12-30: INFO reduced to four CSQ subfields, FORMAT to GT:PS; no reads included.
+      - HG002_HG003_HG004_svs.vcf.gz: SVs up to 1 Mb of the GIAB HG002 trio PacBio HiFi Revio data ([GIAB FTP](https://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/), `PacBio_HiFi-Revio_20231031`), GRCh38, annotated with VEP: records within 50 kb of the same regions. Source: National Institute of Standards and Technology (NIST); not subject to copyright in the US (17 U.S.C. 105), terms in the NIST Data Use Policy of the folder README. Derived 2026-12-30: INFO reduced to SVTYPE, END, SVLEN and four CSQ subfields, FORMAT to GT:PS; no reads included.
+      - HG002_HG003_HG004.ped: ped file of the GIAB HG002 trio, with HG002 as the affected child
       - peddy.sites: peddy standard hg38 sites downsampled to only chr16
 
   - popgen:
