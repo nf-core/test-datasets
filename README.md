@@ -32,3 +32,13 @@ This branch contains test data to be used for automated testing with the [nf-cor
 > `testdata/truncated_clean.fastq`: fastq where 3rd read is truncated right after the sequence
 
 > `testdata/truncated_halfway.fastq`: fastq where 2nd read is truncatd half-way through the sequence
+
+### Tiny FASTQ files for pipeline tests
+
+> `testdata/clean_pe_[1/2].fastq`, `testdata/clean_se.fastq`: well-formed reads that pass `fq lint`
+
+> `testdata/broken_pe_[1/2].fastq`: paired-end fastq where 2nd read of `R1` has len(sequence) != len(quality)
+
+> `testdata/broken_se.fastq`: fastq where 6th read has len(sequence) != len(quality)
+
+> `testdata/ambiguous_[1/2].fastq`: one read each, to test that mate assignment follows input order, not file names
