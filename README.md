@@ -44,7 +44,7 @@ For further information or help, don't hesitate to get in touch on our [Slack or
 
 Created to support the DIAMOND blastp taxonomic classification integration in nf-core/proteinannotator ([PR #50](https://github.com/nf-core/proteinannotator/pull/50)), and to address a CI disk-exhaustion issue flagged during review.
 
-Source: Minimal NCBI taxonomy and RefSeq data subset needed to exercise `DIAMONDPREPARETAXA`, `DIAMOND_MAKEDB`, `DIAMOND_BLASTP`, and `NCBIREFSEQDOWNLOAD` without pulling full production-scale databases. The accessions below were deliberately chosen from the real `other` category because together they produce genuine DIAMOND alignment.
+Source: Minimal NCBI taxonomy and RefSeq data subset needed to exercise `DIAMONDPREPARETAXA`, `DIAMOND_MAKEDB`, `DIAMOND_BLASTP`, and `NCBIREFSEQDOWNLOAD` without pulling full production-scale databases.
 
 - `WP_031942563.1` -- tetracycline efflux MFS transporter Tet(B) [Transposon Tn10]
 - `WP_430799656.1` -- class D beta-lactamase OXA-1379 [medical waste metagenome]
